@@ -1,0 +1,6 @@
+{
+  "name": "PolyTrack 4.1",
+  "description": "PolyTrack 4.1 low-poly racing game with custom track editor imported from GitHub.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
