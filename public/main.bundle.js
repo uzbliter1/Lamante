@@ -26860,126 +26860,6 @@
                         mat.needsUpdate = !0;
                     };
                     this._attachRainbowWaveShader = attachRainbowWaveShader;
-                    this._setupDriftSmoke = () => {
-                        if (this._driftSmokeMesh) return;
-                        const rendererObj = Nv(this, $g, "f");
-                        if (!rendererObj || !rendererObj.scene) return;
-                        if (!Pg._driftSmokeTex) {
-                            const sc = document.createElement("canvas");
-                            sc.width = 128;
-                            sc.height = 128;
-                            const sctx = sc.getContext("2d");
-                            if (sctx) {
-                                const rg = sctx.createRadialGradient(64, 64, 4, 64, 64, 60);
-                                rg.addColorStop(0, "rgba(245,248,252,0.88)");
-                                rg.addColorStop(0.32, "rgba(232,236,242,0.72)");
-                                rg.addColorStop(0.65, "rgba(210,216,225,0.38)");
-                                rg.addColorStop(0.88, "rgba(190,196,206,0.12)");
-                                rg.addColorStop(1, "rgba(180,185,195,0)");
-                                sctx.fillStyle = rg;
-                                sctx.fillRect(0, 0, 128, 128);
-                            }
-                            const stex = new Cn(sc);
-                            stex.needsUpdate = !0;
-                            Pg._driftSmokeTex = stex;
-                        }
-                        const sGeom = new ca(1, 1);
-                        sGeom.rotateX(Math.PI);
-                        const sMat = new ar({
-                            map: Pg._driftSmokeTex,
-                            transparent: !0,
-                            opacity: 0.52,
-                            depthWrite: !1,
-                            side: M,
-                            color: 15921906
-                        });
-                        const maxClouds = 320;
-                        const instMesh = new Sl(sGeom, sMat, maxClouds);
-                        instMesh.frustumCulled = !1;
-                        const zeroMat = (new ui).makeScale(0, 0, 0);
-                        for (let k = 0; k < maxClouds; k++) instMesh.setMatrixAt(k, zeroMat);
-                        instMesh.instanceMatrix.needsUpdate = !0;
-                        rendererObj.scene.add(instMesh);
-                        this._driftSmokeMesh = instMesh;
-                        this._driftSmokeParticles = [];
-                        this._driftSmokeZeroMat = zeroMat;
-                        this._driftSmokeUpVec = new Un(0, 1, 0);
-                        this._driftSmokeSpawnAcc = 0;
-                    };
-                    this._setupDriftSmoke();
-                    this._updateDriftSmoke = (dt, isDrifting, wPos2, wPos3, carQuat) => {
-                        if (!this._driftSmokeMesh) return;
-                        const rendererObj = Nv(this, $g, "f");
-                        const stepDt = dt > 0 ? Math.min(dt, 0.1) : 0;
-                        const parts = this._driftSmokeParticles;
-                        if (isDrifting && stepDt > 0) {
-                            this._driftSmokeSpawnAcc = (this._driftSmokeSpawnAcc || 0) + stepDt;
-                            const spawnInterval = 0.011;
-                            const backDir = (new Un(0, 0, -1)).applyQuaternion(carQuat);
-                            while (this._driftSmokeSpawnAcc >= spawnInterval) {
-                                this._driftSmokeSpawnAcc -= spawnInterval;
-                                const tires = [wPos2, wPos3];
-                                for (let ti = 0; ti < 2; ti++) {
-                                    const tp = tires[ti];
-                                    if (!tp) continue;
-                                    parts.push({
-                                        x: tp.x + backDir.x * 0.25 + (Math.random() - 0.5) * 0.28,
-                                        y: tp.y - 0.06 + Math.random() * 0.14,
-                                        z: tp.z + backDir.z * 0.25 + (Math.random() - 0.5) * 0.28,
-                                        vx: backDir.x * (1.2 + Math.random() * 1.4) + (Math.random() - 0.5) * 1.3,
-                                        vy: 0.55 + Math.random() * 0.75,
-                                        vz: backDir.z * (1.2 + Math.random() * 1.4) + (Math.random() - 0.5) * 1.3,
-                                        rot: Math.random() * Math.PI * 2,
-                                        vRot: (Math.random() - 0.5) * 2.4,
-                                        age: 0,
-                                        maxAge: 0.95 + Math.random() * 0.45,
-                                        baseScale: 0.48 + Math.random() * 0.25
-                                    });
-                                }
-                                if (parts.length > 320) parts.splice(0, parts.length - 320);
-                            }
-                        }
-                        for (let k = parts.length - 1; k >= 0; k--) {
-                            const p = parts[k];
-                            p.age += stepDt;
-                            if (p.age >= p.maxAge) {
-                                parts.splice(k, 1);
-                                continue;
-                            }
-                            p.vx *= Math.max(0, 1 - 1.8 * stepDt);
-                            p.vz *= Math.max(0, 1 - 1.8 * stepDt);
-                            p.vy += 0.35 * stepDt;
-                            p.x += p.vx * stepDt;
-                            p.y += p.vy * stepDt;
-                            p.z += p.vz * stepDt;
-                            p.rot += p.vRot * stepDt;
-                        }
-                        if (0 === parts.length) {
-                            this._driftSmokeMesh.visible = !1;
-                            return;
-                        }
-                        this._driftSmokeMesh.visible = !0;
-                        const camPos = rendererObj && rendererObj.camera ? rendererObj.camera.position : new Un(0, 5, 5);
-                        const count = this._driftSmokeMesh.count;
-                        for (let k = 0; k < count; k++) {
-                            if (k < parts.length) {
-                                const p = parts[parts.length - 1 - k];
-                                const lifeRatio = p.age / p.maxAge;
-                                const grow = p.baseScale + 2.15 * Math.pow(lifeRatio, 0.65);
-                                const fadeScale = lifeRatio > 0.72 ? (1 - (lifeRatio - 0.72) / 0.28) : 1;
-                                const s = Math.max(0.01, grow * fadeScale);
-                                const m = new ui;
-                                m.lookAt(new Un(p.x, p.y, p.z), camPos, this._driftSmokeUpVec);
-                                m.setPosition(p.x, p.y, p.z);
-                                m.multiply((new ui).makeRotationZ(p.rot));
-                                m.scale(new Un(s, s, s));
-                                this._driftSmokeMesh.setMatrixAt(k, m);
-                            } else {
-                                this._driftSmokeMesh.setMatrixAt(k, this._driftSmokeZeroMat);
-                            }
-                        }
-                        this._driftSmokeMesh.instanceMatrix.needsUpdate = !0;
-                    };
                     this._setupBackfireRig = bodyObj => {
                         this._backfireRig = null;
                         if (!bodyObj) return;
@@ -27328,11 +27208,6 @@
                 Nv(this, $g, "f").scene.remove(Nv(this, Hg, "f").camera),
                 Nv(this, $g, "f").scene.remove(Nv(this, Vg, "f").camera),
                 null === (e = Nv(this, mv, "f")) || void 0 === e || e.dispose(),
-                this._driftSmokeMesh && (this._driftSmokeMesh.geometry.dispose(),
-                this._driftSmokeMesh.material.dispose(),
-                this._driftSmokeMesh.dispose && this._driftSmokeMesh.dispose(),
-                Nv(this, $g, "f").scene.remove(this._driftSmokeMesh),
-                this._driftSmokeMesh = null),
                 Nv(this, uv, "f").forEach((e => {
                     e.dispose()
                 }
@@ -27495,6 +27370,7 @@
                     let i;
                     i = Array.isArray(n.material) ? n.material : [n.material],
                     i.forEach((t => {
+                        if (2 === t.blending) return;
                         if (t.userData && t.userData.origTransparent && e >= 1) {
                             t.opacity = t.userData.origOpacity;
                             t.transparent = !0;
@@ -27559,14 +27435,6 @@
                     }
                     this._prevCarPos = currPos;
                     const ctrls = this.getControls() || { up: !1, down: !1, left: !1, right: !1 };
-                    const isPlayerCar = null != Nv(this, Xg, "f");
-                    const isDriftMode = isPlayerCar && "true" === localStorage.getItem("lamante_drift_mode");
-                    const isBackSmoke = isDriftMode && "true" === localStorage.getItem("lamante_back_smoke");
-                    const totalStepDist = Math.hypot(forwardDeltaDist, lateralDeltaDist);
-                    const slipRatio = totalStepDist > 1e-4 ? Math.abs(lateralDeltaDist) / totalStepDist : 0;
-                    const speedKmh = Math.abs(this.getSpeedKmh());
-                    const isMoving = speedKmh > 5 || totalStepDist > 0.003;
-                    this._visualDriftYaw = 0;
 
                     Nv(this, tv, "f").matrixAutoUpdate = !1,
                     Nv(this, tv, "f").matrix.copy(r),
@@ -27579,10 +27447,6 @@
                     const targetSteer = (ctrls.left ? 0.35 : 0) + (ctrls.right ? -0.35 : 0);
                     const steerLerp = e > 0 ? Math.min(1, 10 * e) : 1;
                     this._customSteerAngle = (this._customSteerAngle || 0) + (targetSteer - (this._customSteerAngle || 0)) * steerLerp;
-                    const isDriftingNow = isDriftMode && this.hasStarted() && (
-                        (isMoving && (ctrls.left || ctrls.right || slipRatio > 0.09)) ||
-                        ((ctrls.up || ctrls.down) && (ctrls.left || ctrls.right))
-                    );
                     const o = 4;
                     for (let t = 0; t < o; t++) {
                         const r = Nv(this, qg, "f").wheelInContact[t]
@@ -27611,8 +27475,7 @@
                           , d = Nv(this, qg, "f").wheelSkidInfo[t];
                         Nv(this, nv, "f").morphTargetInfluences || (Nv(this, nv, "f").morphTargetInfluences = []),
                         Nv(this, nv, "f").morphTargetInfluences[t] = 2 * h + .06;
-                        const forceDriftSkid = isDriftingNow && (2 === t || 3 === t) && r;
-                        e > 0 && (null === (i = Nv(this, dv, "f")) || void 0 === i ? void 0 : i.getSettingBoolean(Jh.SkidmarksEnabled)) && t < Nv(this, uv, "f").length && ((r && o > .06 && d < .5 && 0 == Nv(this, fv, "f")[t]) || forceDriftSkid) && Nv(this, uv, "f")[t].spawn(s.x, s.y, s.z, a)
+                        e > 0 && (null === (i = Nv(this, dv, "f")) || void 0 === i ? void 0 : i.getSettingBoolean(Jh.SkidmarksEnabled)) && t < Nv(this, uv, "f").length && r && o > .06 && d < .5 && 0 == Nv(this, fv, "f")[t] && Nv(this, uv, "f")[t].spawn(s.x, s.y, s.z, a)
                     }
                     if (isCustomGlb) {
                         const bodyChildren = Nv(this, tv, "f").children;
@@ -27635,10 +27498,6 @@
                         }
                     }
                     this._updateBackfire && this._updateBackfire(e, ctrls);
-                    if (this._updateDriftSmoke) {
-                        const wp = Nv(this, qg, "f").wheelPosition;
-                        this._updateDriftSmoke(e, isBackSmoke && isDriftingNow, wp && wp[2], wp && wp[3], a);
-                    }
                     Nv(this, Cg, "m", Rv).call(this, Nv(this, qg, "f").brakeLightEnabled)
                 }
             }
@@ -27813,6 +27672,7 @@
                             if (matCache.has(key)) return matCache.get(key);
                             const mat = rawMat.clone();
                             mat.side = M;
+                            mat.vertexColors = !1;
                             let role = null;
                             if (cfg.primaryMats.includes(mat.name)) role = "Primary";
                             else if (cfg.secondaryMats.includes(mat.name)) role = "Secondary";
@@ -27871,7 +27731,6 @@
                                 }
                             }
                         }
-                        const AttrCtor = Pg.models.chassis.geometry.attributes.position.constructor;
                         const mergeBucketChunks = (chunks, offsetCenter) => {
                             let totalVerts = 0;
                             let totalIndices = 0;
@@ -27974,10 +27833,11 @@
                             }
                             const outGeom = new GeomCtor;
                             outGeom.userData = { sharedGeom: !0 };
-                            outGeom.setAttribute("position", new AttrCtor(mergedPos, 3));
-                            if (mergedNorm) outGeom.setAttribute("normal", new AttrCtor(mergedNorm, 3));
-                            if (mergedUv) outGeom.setAttribute("uv", new AttrCtor(mergedUv, 2));
-                            outGeom.setIndex(new dr(mergedIdx, 1));
+                            outGeom.setAttribute("position", new lr(mergedPos, 3));
+                            if (mergedNorm) outGeom.setAttribute("normal", new lr(mergedNorm, 3));
+                            if (mergedUv) outGeom.setAttribute("uv", new lr(mergedUv, 2));
+                            outGeom.setIndex(new lr(mergedIdx, 1));
+                            if (!mergedNorm) outGeom.computeVertexNormals();
                             outGeom.computeBoundingSphere();
                             return outGeom;
                         };
@@ -36596,15 +36456,6 @@
                 let pendingBackfire = initialBackfire;
                 const initialScreen43 = "true" === localStorage.getItem("lamante_screen_ratio_4_3") ? "true" : "false";
                 let pendingScreen43 = initialScreen43;
-                const initialDriftMode = "true" === localStorage.getItem("lamante_drift_mode") ? "true" : "false";
-                let pendingDriftMode = initialDriftMode;
-                const rawTorque = parseFloat(localStorage.getItem("lamante_car_torque") || "2.5");
-                const initialCarTorque = Number.isFinite(rawTorque) ? Math.min(6, Math.max(1, rawTorque)) : 2.5;
-                let pendingCarTorque = initialCarTorque;
-                const initialReverseDrift = "true" === localStorage.getItem("lamante_reverse_drift") ? "true" : "false";
-                let pendingReverseDrift = initialReverseDrift;
-                const initialBackSmoke = "false" === localStorage.getItem("lamante_back_smoke") ? "false" : "true";
-                let pendingBackSmoke = initialBackSmoke;
                 const initialCarModel = Pg.getSelectedCarModelId ? Pg.getSelectedCarModelId() : "classic";
                 let pendingCarModel = initialCarModel;
 
@@ -36729,123 +36580,6 @@
                     srOptBtns.push(ob);
                 }));
                 containerEl.appendChild(srRow);
-
-                const dmRow = document.createElement("div");
-                dmRow.className = "setting";
-                const dmLabelEl = document.createElement("p");
-                dmLabelEl.textContent = "Drift mode";
-                dmRow.appendChild(dmLabelEl);
-                const dmBtnWrap = document.createElement("div");
-                dmBtnWrap.className = "button-wrapper";
-                dmRow.appendChild(dmBtnWrap);
-                const dmOptBtns = [];
-
-                const tqRow = document.createElement("div");
-                tqRow.className = "setting";
-                const rdRow = document.createElement("div");
-                rdRow.className = "setting";
-                const bsRow = document.createElement("div");
-                bsRow.className = "setting";
-                const syncDriftSubRows = val => {
-                    const disp = "true" === val ? "" : "none";
-                    tqRow.style.display = disp;
-                    rdRow.style.display = disp;
-                    bsRow.style.display = disp;
-                };
-                syncDriftSubRows(pendingDriftMode);
-
-                const updateDriftModeSelection = val => {
-                    pendingDriftMode = val;
-                    localStorage.setItem("lamante_drift_mode", val);
-                    dmOptBtns.forEach((b => {
-                        b.className = b.dataset.val === val ? "button selected" : "button";
-                    }));
-                    syncDriftSubRows(val);
-                };
-                [{ title: t.get("Off"), value: "false" }, { title: t.get("On"), value: "true" }].forEach(( ({ title: optTitle, value: optVal }) => {
-                    const ob = document.createElement("button");
-                    ob.dataset.val = optVal;
-                    ob.className = optVal === pendingDriftMode ? "button selected" : "button";
-                    ob.textContent = optTitle;
-                    ob.addEventListener("click", ( () => {
-                        n.playUIClick(),
-                        updateDriftModeSelection(optVal);
-                    }));
-                    dmBtnWrap.appendChild(ob);
-                    dmOptBtns.push(ob);
-                }));
-                containerEl.appendChild(dmRow);
-
-                const tqLabelEl = document.createElement("p");
-                tqLabelEl.textContent = "Car torque";
-                tqRow.appendChild(tqLabelEl);
-                const tqInput = document.createElement("input");
-                tqInput.type = "range";
-                tqInput.min = "20";
-                tqInput.max = "120";
-                tqInput.value = Math.round(20 * pendingCarTorque).toString();
-                tqInput.addEventListener("input", ( () => {
-                    pendingCarTorque = parseFloat(tqInput.value) / 20;
-                    localStorage.setItem("lamante_car_torque", pendingCarTorque.toString());
-                }));
-                tqRow.appendChild(tqInput);
-                containerEl.appendChild(tqRow);
-
-                const rdLabelEl = document.createElement("p");
-                rdLabelEl.textContent = "Reverse drift";
-                rdRow.appendChild(rdLabelEl);
-                const rdBtnWrap = document.createElement("div");
-                rdBtnWrap.className = "button-wrapper";
-                rdRow.appendChild(rdBtnWrap);
-                const rdOptBtns = [];
-                const updateReverseDriftSelection = val => {
-                    pendingReverseDrift = val;
-                    localStorage.setItem("lamante_reverse_drift", val);
-                    rdOptBtns.forEach((b => {
-                        b.className = b.dataset.val === val ? "button selected" : "button";
-                    }));
-                };
-                [{ title: t.get("Off"), value: "false" }, { title: t.get("On"), value: "true" }].forEach(( ({ title: optTitle, value: optVal }) => {
-                    const ob = document.createElement("button");
-                    ob.dataset.val = optVal;
-                    ob.className = optVal === pendingReverseDrift ? "button selected" : "button";
-                    ob.textContent = optTitle;
-                    ob.addEventListener("click", ( () => {
-                        n.playUIClick(),
-                        updateReverseDriftSelection(optVal);
-                    }));
-                    rdBtnWrap.appendChild(ob);
-                    rdOptBtns.push(ob);
-                }));
-                containerEl.appendChild(rdRow);
-
-                const bsLabelEl = document.createElement("p");
-                bsLabelEl.textContent = "Back smoke";
-                bsRow.appendChild(bsLabelEl);
-                const bsBtnWrap = document.createElement("div");
-                bsBtnWrap.className = "button-wrapper";
-                bsRow.appendChild(bsBtnWrap);
-                const bsOptBtns = [];
-                const updateBackSmokeSelection = val => {
-                    pendingBackSmoke = val;
-                    localStorage.setItem("lamante_back_smoke", val);
-                    bsOptBtns.forEach((b => {
-                        b.className = b.dataset.val === val ? "button selected" : "button";
-                    }));
-                };
-                [{ title: t.get("Off"), value: "false" }, { title: t.get("On"), value: "true" }].forEach(( ({ title: optTitle, value: optVal }) => {
-                    const ob = document.createElement("button");
-                    ob.dataset.val = optVal;
-                    ob.className = optVal === pendingBackSmoke ? "button selected" : "button";
-                    ob.textContent = optTitle;
-                    ob.addEventListener("click", ( () => {
-                        n.playUIClick(),
-                        updateBackSmokeSelection(optVal);
-                    }));
-                    bsBtnWrap.appendChild(ob);
-                    bsOptBtns.push(ob);
-                }));
-                containerEl.appendChild(bsRow);
 
                 const carModelChooser = document.createElement("div");
                 carModelChooser.className = "car-model-chooser";
@@ -37025,10 +36759,6 @@
                     document.body.classList.toggle("lamante-rainbow-highlight", "true" === initialRainbowHighlight);
                     localStorage.setItem("lamante_back_fire", initialBackfire);
                     localStorage.setItem("lamante_screen_ratio_4_3", initialScreen43);
-                    localStorage.setItem("lamante_drift_mode", initialDriftMode);
-                    localStorage.setItem("lamante_car_torque", initialCarTorque.toString());
-                    localStorage.setItem("lamante_reverse_drift", initialReverseDrift);
-                    localStorage.setItem("lamante_back_smoke", initialBackSmoke);
                 };
                 const cancelBtn = document.createElement("button");
                 cancelBtn.className = "button cancel";
@@ -37051,12 +36781,6 @@
                     updateRainbowHighlightSelection("false"),
                     updateBackfireSelection("false"),
                     updateScreen43Selection("false"),
-                    updateDriftModeSelection("false"),
-                    pendingCarTorque = 2.5,
-                    tqInput.value = "50",
-                    localStorage.setItem("lamante_car_torque", "2.5"),
-                    updateReverseDriftSelection("false"),
-                    updateBackSmokeSelection("false"),
                     pendingCarModel = "classic",
                     localStorage.setItem("lamante_car_model", "classic"),
                     chosenCarSpan.textContent = getModelObj("classic").name;
@@ -37073,10 +36797,6 @@
                     document.body.classList.toggle("lamante-rainbow-highlight", "true" === pendingRainbowHighlight),
                     localStorage.setItem("lamante_back_fire", pendingBackfire),
                     localStorage.setItem("lamante_screen_ratio_4_3", pendingScreen43),
-                    localStorage.setItem("lamante_drift_mode", pendingDriftMode),
-                    localStorage.setItem("lamante_car_torque", pendingCarTorque.toString()),
-                    localStorage.setItem("lamante_reverse_drift", pendingReverseDrift),
-                    localStorage.setItem("lamante_back_smoke", pendingBackSmoke),
                     localStorage.setItem("lamante_car_model", pendingCarModel),
                     closeLamanteMenu();
                 }));
@@ -39632,12 +39352,7 @@
                         z: e.quaternion.z,
                         w: e.quaternion.w
                     },
-                    carRecording: null == r ? void 0 : r.serialize(),
-                    lamanteDrift: null == r ? {
-                        driftMode: "true" === localStorage.getItem("lamante_drift_mode"),
-                        carTorque: parseFloat(localStorage.getItem("lamante_car_torque") || "2.5"),
-                        reverseDrift: "true" === localStorage.getItem("lamante_reverse_drift")
-                    } : null
+                    carRecording: null == r ? void 0 : r.serialize()
                 });
                 const h = .11898833513259888
                   , d = [new Un(.627909,.15101166486740114,1.3478).applyQuaternion(e.quaternion).add(e.position), new Un(-.627909,.15101166486740114,1.3478).applyQuaternion(e.quaternion).add(e.position), new Un(.720832,.15101166486740114,-1.52686).applyQuaternion(e.quaternion).add(e.position), new Un(-.720832,.15101166486740114,-1.52686).applyQuaternion(e.quaternion).add(e.position)]
@@ -39704,12 +39419,7 @@
                     up: t,
                     right: n,
                     down: i,
-                    left: r,
-                    lamanteDrift: {
-                        driftMode: "true" === localStorage.getItem("lamante_drift_mode"),
-                        carTorque: parseFloat(localStorage.getItem("lamante_car_torque") || "2.5"),
-                        reverseDrift: "true" === localStorage.getItem("lamante_reverse_drift")
-                    }
+                    left: r
                 })
             }
             pauseCar(e, t) {
