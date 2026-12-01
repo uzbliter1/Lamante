@@ -6,10 +6,15 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const distDir = path.resolve(__dirname, 'dist');
-const indexHtmlPath = path.join(distDir, 'index.html');
+const publicDir = path.resolve(__dirname, 'public');
+const hasDistBuild = fs.existsSync(path.join(distDir, 'index.html'));
+const staticDir = hasDistBuild ? distDir : publicDir;
+const indexHtmlPath = hasDistBuild
+  ? path.join(distDir, 'index.html')
+  : path.join(__dirname, 'index.html');
 
 if (!fs.existsSync(indexHtmlPath)) {
-  console.error('Build output not found at dist/index.html. Run "npm run build" before starting the server.');
+  console.error('index.html not found. Run "npm run build" before starting the server.');
   process.exit(1);
 }
 
@@ -26,10 +31,10 @@ app.get('/healthz', (_req, res) => {
 });
 
 app.use(
-  express.static(distDir, {
+  express.static(staticDir, {
     dotfiles: 'ignore',
     etag: true,
-    index: 'index.html',
+    index: hasDistBuild ? 'index.html' : false,
     setHeaders(res, filePath) {
       const ext = path.extname(filePath).toLowerCase();
       if (ext === '.wasm') {
@@ -44,7 +49,7 @@ app.use(
         res.setHeader('Content-Type', 'application/manifest+json');
       }
 
-      const relPath = path.relative(distDir, filePath).split(path.sep).join('/');
+      const relPath = path.relative(staticDir, filePath).split(path.sep).join('/');
       if (
         relPath.startsWith('lamante/') ||
         relPath.startsWith('models/') ||
@@ -62,6 +67,11 @@ app.use(
   }),
 );
 
+app.get('/', (_req, res) => {
+  res.setHeader('Cache-Control', 'no-cache');
+  res.sendFile(indexHtmlPath);
+});
+
 app.get('*', (req, res) => {
   if (path.extname(req.path)) {
     res.status(404).send('Not found');
@@ -75,5 +85,5 @@ const port = Number.parseInt(process.env.PORT || '3000', 10) || 3000;
 const host = '0.0.0.0';
 
 app.listen(port, host, () => {
-  console.log(`Lamante server listening on http://${host}:${port}`);
+  console.log(`Lamante server listening on http://${host}:${port} (serving ${hasDistBuild ? 'dist' : 'public'})`);
 });
