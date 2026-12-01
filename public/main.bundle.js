@@ -204,7 +204,7 @@
               , r = n.n(i)
               , a = n(314)
               , o = n.n(a)()(r());
-            o.push([e.id, "\n.menu {\n\tposition: absolute;\n\tleft: 0;\n\ttop: 0;\n\twidth: 100%;\n\theight: 100%;\n\tbackground-color: rgba(10,10,20,0.8);\n\ttext-align: center;\n}\n\n.menu > .logo {\n\tdisplay: block;\n\tmargin: 80px auto 180px auto;\n\tpadding: 0;\n\twidth: 1000px;\n\theight: 200px;\n\t-webkit-filter: drop-shadow(0 0 3px #000);\n\tfilter: drop-shadow(0 0 3px #000);\n}\n\n.menu .button-image {\n\tdisplay: inline-block;\n\tmargin: 10px 0;\n\tpadding: 0;\n\twidth: 200px;\n\theight: 200px;\n\tpointer-events: auto;\n}\n.menu .button-image > img {\n\tmargin: 40px 40px 0 40px;\n\tpadding: 0;\n\twidth: 96px;\n\ttransition: transform 0.2s ease-in-out;\n\tpointer-events: none;\n}\n.menu .button-image:not(:disabled):hover > img {\n\ttransform: translateY(-10px);\n}\n@media (hover: none) {\n\t.menu .button-image:not(:disabled):hover > img {\n\t\ttransform: none;\n\t}\n}\n.menu .button-image > p {\n\tmargin: 0;\n\tpadding: 0;\n\tcolor: var(--text-color);\n\tfont-size: 27px;\n}\n\n.menu > .lamante-settings-btn {\n\tposition: absolute;\n\tleft: 16px;\n\ttop: 16px;\n\tmargin: 0;\n\tz-index: 1;\n}\n.menu > .lamante-settings-btn > p {\n\tfont-size: 22px;\n\tpadding: 0 6px;\n}\n\n@keyframes lamante-rainbow-shift {\n\t0% { background-position: 0% 50%; filter: drop-shadow(0 0 6px rgba(255, 0, 128, 0.7)); }\n\t50% { background-position: 100% 50%; filter: drop-shadow(0 0 10px rgba(0, 255, 255, 0.9)); }\n\t100% { background-position: 200% 50%; filter: drop-shadow(0 0 6px rgba(255, 0, 128, 0.7)); }\n}\n\n.settings-menu > .container > .setting > p.rainbow-skin-text {\n\tbackground: linear-gradient(90deg, #ff0040, #ff8000, #ffff00, #00ff40, #00ffff, #0080ff, #8000ff, #ff0080, #ff0040);\n\tbackground-size: 200% auto;\n\t-webkit-background-clip: text;\n\tbackground-clip: text;\n\t-webkit-text-fill-color: transparent;\n\tcolor: transparent;\n\tfont-weight: bold;\n\tanimation: lamante-rainbow-shift 2.5s linear infinite;\n}\n\n.settings-menu > .container > .car-model-chooser {\n\tdisplay: flex;\n\tflex-direction: column;\n\talign-items: center;\n\tmargin: 18px 10px 8px 10px;\n\tpadding: 12px 16px;\n\tbackground-color: rgba(17, 32, 82, 0.45);\n\tclip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);\n}\n.settings-menu > .container > .car-model-chooser > .choose-car-model-btn {\n\tmin-width: 280px;\n\tpadding: 10px 24px;\n\tfont-size: 28px;\n\tpointer-events: auto;\n}\n.settings-menu > .container > .car-model-chooser > .chosen-car-model-label {\n\tmargin: 10px 0 2px 0;\n\tpadding: 0;\n\tfont-size: 24px;\n\tcolor: #b3c1ff;\n}\n.settings-menu > .container > .car-model-chooser > .chosen-car-model-label > span {\n\tcolor: #ffffff;\n\tfont-weight: bold;\n}\n\n.car-model-preview {\n\tposition: absolute;\n\tleft: 0;\n\ttop: 0;\n\twidth: 100%;\n\theight: 100%;\n\tpointer-events: none;\n}\n.car-model-preview > .top {\n\twidth: 100%;\n\theight: 48px;\n\tbackground-color: var(--surface-color);\n\tdisplay: flex;\n\talign-items: center;\n\tjustify-content: space-between;\n\tpadding: 0 8px;\n\tbox-sizing: border-box;\n\tpointer-events: auto;\n}\n.car-model-preview > .top > .preview-title {\n\tmargin: 0;\n\tfont-size: 30px;\n\tcolor: var(--text-color);\n}\n.car-model-preview > .arrow-btn {\n\tposition: absolute;\n\ttop: calc(50% - 44px);\n\twidth: 84px;\n\theight: 88px;\n\tdisplay: flex;\n\talign-items: center;\n\tjustify-content: center;\n\tpointer-events: auto;\n\tz-index: 2;\n}\n.car-model-preview > .arrow-btn.left {\n\tleft: 28px;\n}\n.car-model-preview > .arrow-btn.right {\n\tright: 28px;\n}\n.car-model-preview > .arrow-btn > img {\n\twidth: 48px;\n\theight: 48px;\n\tpointer-events: none;\n}\n.car-model-preview > .bottom-dock {\n\tposition: absolute;\n\tleft: 50%;\n\tbottom: 24px;\n\ttransform: translateX(-50%);\n\tbackground-color: var(--surface-color);\n\tpadding: 14px 32px;\n\tmin-width: 440px;\n\tdisplay: flex;\n\tflex-direction: column;\n\talign-items: center;\n\tgap: 10px;\n\tclip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);\n\tpointer-events: auto;\n\tbox-shadow: 0 8px 24px rgba(0,0,0,0.45);\n}\n.car-model-preview > .bottom-dock > .car-name {\n\tmargin: 0;\n\tfont-size: 36px;\n\tcolor: #ffffff;\n}\n.car-model-preview > .bottom-dock > .car-spec {\n\tmargin: 0;\n\tfont-size: 20px;\n\tcolor: #b3c1ff;\n}\n.car-model-preview > .bottom-dock > .choose-btn {\n\tmin-width: 240px;\n\tfont-size: 28px;\n\tpadding: 8px 24px;\n}\n\n.menu > .bottom-buttons {\n\tmargin: 4px;\n\tpadding: 0;\n\tposition: absolute;\n\tleft: 0;\n\tbottom: 0;\n}\n\n.menu > .bottom-buttons > .small {\n\tpadding: 6px 12px;\n\tclip-path: polygon(4px 0, 100% 0, calc(100% - 4px) 100%, 0 100%);\n\tfont-size: 22px;\n}\n.menu > .bottom-buttons > .small > img {\n\tvertical-align: middle;\n}\n\n.menu > .discord-link {\n\tdisplay: block;\n\tposition: absolute;\n\tright: 0;\n\tbottom: 0;\n\tmargin: 0;\n\tpadding: 0;\n\tpointer-events: auto;\n}\n.menu > .discord-link > img {\n\tmargin: 8px 16px;\n\tpadding: 0;\n\theight: 40px;\n}\n\n.menu > .info {\n\tposition: absolute;\n\tleft: 0;\n\tbottom: 0;\n\twidth: 100%;\n}\n.menu > .info > a {\n\tdisplay: block;\n\tmargin: 0 auto;\n\tpadding: 5px;\n\twidth: fit-content;\n\tcolor: var(--text-color);\n\ttext-decoration: none;\n\tfont-size: 20px;\n\tpointer-events: auto;\n}\n.menu > .info > a:hover, .menu > .info > a:focus-visible {\n\ttext-decoration: underline;\n\toutline: none;\n}\n", ""]);
+            o.push([e.id, "\n.menu {\n\tposition: absolute;\n\tleft: 0;\n\ttop: 0;\n\twidth: 100%;\n\theight: 100%;\n\tbackground-color: rgba(10,10,20,0.8);\n\ttext-align: center;\n}\n\n.menu > .logo {\n\tdisplay: block;\n\tmargin: 80px auto 180px auto;\n\tpadding: 0;\n\twidth: 1000px;\n\theight: 200px;\n\t-webkit-filter: drop-shadow(0 0 3px #000);\n\tfilter: drop-shadow(0 0 3px #000);\n}\n\n.menu .button-image {\n\tdisplay: inline-block;\n\tmargin: 10px 0;\n\tpadding: 0;\n\twidth: 200px;\n\theight: 200px;\n\tpointer-events: auto;\n}\n.menu .button-image > img {\n\tmargin: 40px 40px 0 40px;\n\tpadding: 0;\n\twidth: 96px;\n\ttransition: transform 0.2s ease-in-out;\n\tpointer-events: none;\n}\n.menu .button-image:not(:disabled):hover > img {\n\ttransform: translateY(-10px);\n}\n@media (hover: none) {\n\t.menu .button-image:not(:disabled):hover > img {\n\t\ttransform: none;\n\t}\n}\n.menu .button-image > p {\n\tmargin: 0;\n\tpadding: 0;\n\tcolor: var(--text-color);\n\tfont-size: 27px;\n}\n\n.menu > .lamante-settings-btn {\n\tposition: absolute;\n\tleft: 16px;\n\ttop: 16px;\n\tmargin: 0;\n\tz-index: 1;\n}\n.menu > .lamante-settings-btn > p {\n\tfont-size: 22px;\n\tpadding: 0 6px;\n}\n\n@keyframes lamante-rainbow-shift {\n\t0% { background-position: 0% 50%; filter: drop-shadow(0 0 6px rgba(255, 0, 128, 0.7)); }\n\t50% { background-position: 100% 50%; filter: drop-shadow(0 0 10px rgba(0, 255, 255, 0.9)); }\n\t100% { background-position: 200% 50%; filter: drop-shadow(0 0 6px rgba(255, 0, 128, 0.7)); }\n}\n\n.settings-menu > .container > .setting > p.rainbow-skin-text {\n\tbackground: linear-gradient(90deg, #ff0040, #ff8000, #ffff00, #00ff40, #00ffff, #0080ff, #8000ff, #ff0080, #ff0040);\n\tbackground-size: 200% auto;\n\t-webkit-background-clip: text;\n\tbackground-clip: text;\n\t-webkit-text-fill-color: transparent;\n\tcolor: transparent;\n\tfont-weight: bold;\n\tanimation: lamante-rainbow-shift 2.5s linear infinite;\n}\n\nbody.lamante-rainbow-highlight .button::after {\n\tbackground: linear-gradient(90deg, #ff0040, #ff8000, #ffff00, #00ff40, #00ffff, #0080ff, #8000ff, #ff0080, #ff0040) !important;\n\tbackground-size: 200% 100% !important;\n\tborder-bottom: 2px solid #ffffff !important;\n\tanimation: lamante-rainbow-shift 2s linear infinite !important;\n}\nbody.lamante-rainbow-highlight .button:hover {\n\ttext-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);\n}\n\n.settings-menu > .container > .car-model-chooser {\n\tdisplay: flex;\n\tflex-direction: column;\n\talign-items: center;\n\tmargin: 18px 10px 8px 10px;\n\tpadding: 12px 16px;\n\tbackground-color: rgba(17, 32, 82, 0.45);\n\tclip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);\n}\n.settings-menu > .container > .car-model-chooser > .choose-car-model-btn {\n\tmin-width: 280px;\n\tpadding: 10px 24px;\n\tfont-size: 28px;\n\tpointer-events: auto;\n}\n.settings-menu > .container > .car-model-chooser > .chosen-car-model-label {\n\tmargin: 10px 0 2px 0;\n\tpadding: 0;\n\tfont-size: 24px;\n\tcolor: #b3c1ff;\n}\n.settings-menu > .container > .car-model-chooser > .chosen-car-model-label > span {\n\tcolor: #ffffff;\n\tfont-weight: bold;\n}\n\n.car-model-preview {\n\tposition: absolute;\n\tleft: 0;\n\ttop: 0;\n\twidth: 100%;\n\theight: 100%;\n\tpointer-events: none;\n}\n.car-model-preview > .top {\n\twidth: 100%;\n\theight: 48px;\n\tbackground-color: var(--surface-color);\n\tdisplay: flex;\n\talign-items: center;\n\tjustify-content: space-between;\n\tpadding: 0 8px;\n\tbox-sizing: border-box;\n\tpointer-events: auto;\n}\n.car-model-preview > .top > .preview-title {\n\tmargin: 0;\n\tfont-size: 30px;\n\tcolor: var(--text-color);\n}\n.car-model-preview > .arrow-btn {\n\tposition: absolute;\n\ttop: calc(50% - 44px);\n\twidth: 84px;\n\theight: 88px;\n\tdisplay: flex;\n\talign-items: center;\n\tjustify-content: center;\n\tpointer-events: auto;\n\tz-index: 2;\n}\n.car-model-preview > .arrow-btn.left {\n\tleft: 28px;\n}\n.car-model-preview > .arrow-btn.right {\n\tright: 28px;\n}\n.car-model-preview > .arrow-btn > img {\n\twidth: 48px;\n\theight: 48px;\n\tpointer-events: none;\n}\n.car-model-preview > .bottom-dock {\n\tposition: absolute;\n\tleft: 50%;\n\tbottom: 24px;\n\ttransform: translateX(-50%);\n\tbackground-color: var(--surface-color);\n\tpadding: 14px 32px;\n\tmin-width: 440px;\n\tdisplay: flex;\n\tflex-direction: column;\n\talign-items: center;\n\tgap: 10px;\n\tclip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);\n\tpointer-events: auto;\n\tbox-shadow: 0 8px 24px rgba(0,0,0,0.45);\n}\n.car-model-preview > .bottom-dock > .car-name {\n\tmargin: 0;\n\tfont-size: 36px;\n\tcolor: #ffffff;\n}\n.car-model-preview > .bottom-dock > .car-spec {\n\tmargin: 0;\n\tfont-size: 20px;\n\tcolor: #b3c1ff;\n}\n.car-model-preview > .bottom-dock > .choose-btn {\n\tmin-width: 240px;\n\tfont-size: 28px;\n\tpadding: 8px 24px;\n}\n\n.menu > .bottom-buttons {\n\tmargin: 4px;\n\tpadding: 0;\n\tposition: absolute;\n\tleft: 0;\n\tbottom: 0;\n}\n\n.menu > .bottom-buttons > .small {\n\tpadding: 6px 12px;\n\tclip-path: polygon(4px 0, 100% 0, calc(100% - 4px) 100%, 0 100%);\n\tfont-size: 22px;\n}\n.menu > .bottom-buttons > .small > img {\n\tvertical-align: middle;\n}\n\n.menu > .discord-link {\n\tdisplay: block;\n\tposition: absolute;\n\tright: 0;\n\tbottom: 0;\n\tmargin: 0;\n\tpadding: 0;\n\tpointer-events: auto;\n}\n.menu > .discord-link > img {\n\tmargin: 8px 16px;\n\tpadding: 0;\n\theight: 40px;\n}\n\n.menu > .info {\n\tposition: absolute;\n\tleft: 0;\n\tbottom: 0;\n\twidth: 100%;\n}\n.menu > .info > a {\n\tdisplay: block;\n\tmargin: 0 auto;\n\tpadding: 5px;\n\twidth: fit-content;\n\tcolor: var(--text-color);\n\ttext-decoration: none;\n\tfont-size: 20px;\n\tpointer-events: auto;\n}\n.menu > .info > a:hover, .menu > .info > a:focus-visible {\n\ttext-decoration: underline;\n\toutline: none;\n}\n", ""]);
             const s = o
         }
         ,
@@ -26748,21 +26748,48 @@
                 }
                 const selModelId = Pg.getSelectedCarModelId ? Pg.getSelectedCarModelId() : "classic";
                 const selChassis = Pg.carModels && Pg.carModels[selModelId] ? Pg.carModels[selModelId] : Pg.models.chassis;
+                const cloneMatWithData = m => {
+                    const c = m.clone();
+                    c.userData = Object.assign({}, m.userData);
+                    return c;
+                };
+                const cloneHierarchy = obj => {
+                    const cloned = obj.clone(!0);
+                    const isCustom = !!(cloned.userData && cloned.userData.isCustomGlb);
+                    const matCloneMap = new Map;
+                    const getClonedMat = m => {
+                        let cm = matCloneMap.get(m);
+                        if (!cm) {
+                            cm = cloneMatWithData(m);
+                            matCloneMap.set(m, cm);
+                        }
+                        return cm;
+                    };
+                    cloned.traverse((node => {
+                        if (node.material) {
+                            node.material = Array.isArray(node.material) ? node.material.map(getClonedMat) : getClonedMat(node.material);
+                        }
+                        node.castShadow = !0;
+                        node.receiveShadow = !isCustom;
+                        node.frustumCulled = !1;
+                        if (node.userData && node.userData.isCustomWheel) {
+                            node.rotation.order = "YXZ";
+                        }
+                    }));
+                    return cloned;
+                };
+                this._cloneCarHierarchy = cloneHierarchy;
+                this._customWheelSpin = [0, 0, 0, 0];
+                this._customSteerAngle = 0;
+                this._prevCarPos = null;
+                this._brakeLightMats = [];
                 Iv(this, ev, new Ws, "f"),
-                Nv(this, ev, "f").add(selChassis.clone()),
-                Nv(this, ev, "f").add(Pg.models.suspension.clone()),
-                Nv(this, ev, "f").add(Pg.models.wheelFL.clone()),
-                Nv(this, ev, "f").add(Pg.models.wheelFR.clone()),
-                Nv(this, ev, "f").add(Pg.models.wheelBL.clone()),
-                Nv(this, ev, "f").add(Pg.models.wheelBR.clone()),
-                Nv(this, ev, "f").children.forEach((e => {
-                    const t = e;
-                    Array.isArray(t.material) ? t.material = t.material.map((e => e.clone())) : t.material = t.material.clone(),
-                    t.castShadow = !0,
-                    t.receiveShadow = !0,
-                    t.frustumCulled = !1
-                }
-                )),
+                Nv(this, ev, "f").add(cloneHierarchy(selChassis)),
+                Nv(this, ev, "f").add(cloneHierarchy(Pg.models.suspension)),
+                Nv(this, ev, "f").add(cloneHierarchy(Pg.models.wheelFL)),
+                Nv(this, ev, "f").add(cloneHierarchy(Pg.models.wheelFR)),
+                Nv(this, ev, "f").add(cloneHierarchy(Pg.models.wheelBL)),
+                Nv(this, ev, "f").add(cloneHierarchy(Pg.models.wheelBR)),
                 Nv(this, $g, "f").scene.add(Nv(this, ev, "f")),
                 Iv(this, tv, Nv(this, ev, "f").getObjectByName("Body"), "f"),
                 Iv(this, nv, Nv(this, ev, "f").getObjectByName("Suspension"), "f");
@@ -26774,7 +26801,6 @@
                     if (null == t)
                         throw "Failed to get context for car texture";
                     const n = new Cn(e);
-                    let i;
                     n.flipY = !1,
                     n.anisotropy = Nv(this, $g, "f").getMaxAnisotropy(),
                     n.needsUpdate = !0,
@@ -26787,19 +26813,24 @@
                     }, "f"),
                     this._rainbowUniform = { value: 1 },
                     this._rainbowTimeUniform = { value: 0 };
-                    const attachRainbowWaveShader = (mat, isMain, nTex, secUniform, rEn, rTime) => {
+                    const attachRainbowWaveShader = (mat, mode, nTex, secUniform, rEn, rTime) => {
+                        if (mat.userData && mat.userData._lamanteShaderBound) return;
+                        if (mat.userData) mat.userData._lamanteShaderBound = !0;
+                        const cacheKey = "lamante_rw_" + mode + "_" + (mat.userData && mat.userData.preserveTexDetails ? "1" : "0");
+                        mat.customProgramCacheKey = () => cacheKey;
                         mat.onBeforeCompile = e => {
+                            const isMainPattern = !0 === mode || "Main" === mode;
                             e.vertexShader = "varying vec3 vLamanteLocalPos;\nvarying vec3 vLamanteLocalNorm;\n" + e.vertexShader;
                             e.vertexShader = e.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\nvLamanteLocalPos = position;\nvLamanteLocalNorm = normal;");
                             let fragHeader = "varying vec3 vLamanteLocalPos;\nvarying vec3 vLamanteLocalNorm;\nuniform float carRainbowEnabled;\nuniform float carRainbowTime;\nvec3 lamanteHsl2rgb(vec3 c){vec3 rgb=clamp(abs(mod(c.x*6.0+vec3(0.0,4.0,2.0),6.0)-3.0)-1.0,0.0,1.0);return c.z+c.y*(rgb-0.5)*(1.0-abs(2.0*c.z-1.0));}\n";
-                            if (isMain) {
+                            if (isMainPattern) {
                                 fragHeader = "uniform sampler2D carColorPattern;\nuniform vec3 carColorSecondary;\n" + fragHeader;
                             }
                             e.fragmentShader = fragHeader + e.fragmentShader;
-                            if (isMain) {
+                            if (isMainPattern) {
                                 e.fragmentShader = e.fragmentShader.replace(
                                     "vec4 diffuseColor = vec4( diffuse, opacity );",
-                                    "float colorSource = texture(carColorPattern, vUv).a;\nvec3 baseCarCol = carColorSecondary * colorSource + diffuse * (1.0 - colorSource);\nfloat microFlake = 0.96 + 0.04 * sin(vLamanteLocalPos.x * 85.0) * cos(vLamanteLocalPos.z * 85.0);\nfloat contourSheen = 0.92 + 0.14 * abs(vLamanteLocalNorm.y);\nbaseCarCol *= microFlake * contourSheen;\nif (carRainbowEnabled > 0.5) {\n  float waveHue = fract(vLamanteLocalPos.z * 0.32 + vLamanteLocalPos.x * 0.25 + vLamanteLocalPos.y * 0.2 - carRainbowTime * 0.9 + colorSource * 0.2);\n  baseCarCol = lamanteHsl2rgb(vec3(waveHue, 1.0, 0.55)) * microFlake;\n}\nvec4 diffuseColor = vec4( baseCarCol, opacity );"
+                                    "float colorSource = texture(carColorPattern, vUv).a;\nvec3 baseCarCol = carColorSecondary * colorSource + diffuse * (1.0 - colorSource);\nif (carRainbowEnabled > 0.5) {\n  float waveHue = fract(vLamanteLocalPos.z * 0.32 + vLamanteLocalPos.x * 0.25 + vLamanteLocalPos.y * 0.2 - carRainbowTime * 0.9 + colorSource * 0.2);\n  baseCarCol = lamanteHsl2rgb(vec3(waveHue, 1.0, 0.55));\n}\nvec4 diffuseColor = vec4( baseCarCol, opacity );"
                                 );
                                 e.fragmentShader = e.fragmentShader.replace(
                                     "vec3 totalEmissiveRadiance = emissive;",
@@ -26810,13 +26841,17 @@
                                 null == e.defines && (e.defines = {});
                                 e.defines.USE_UV = !0;
                             } else {
+                                const phaseOff = "Secondary" === mode ? "0.22" : "0.35";
+                                const texMixExpr = (mat.userData && mat.userData.preserveTexDetails)
+                                    ? "diffuseColor.rgb = mix(sampledDiffuseColor.rgb, diffuse * mix(0.62, 1.18, clamp(lamTexLum * 1.5, 0.0, 1.0)), 0.58);"
+                                    : "diffuseColor.rgb = diffuse * mix(0.62, 1.15, clamp(lamTexLum * 1.6, 0.0, 1.0));";
                                 e.fragmentShader = e.fragmentShader.replace(
-                                    "vec4 diffuseColor = vec4( diffuse, opacity );",
-                                    "float cfWeave = 0.88 + 0.12 * sin((vLamanteLocalPos.x + vLamanteLocalPos.z) * 145.0) * cos((vLamanteLocalPos.x - vLamanteLocalPos.z + vLamanteLocalPos.y) * 145.0);\nvec3 basePartCol = diffuse * cfWeave;\nif (carRainbowEnabled > 0.5) {\n  float waveHue = fract(vLamanteLocalPos.z * 0.32 + vLamanteLocalPos.x * 0.25 - carRainbowTime * 0.9 + 0.35);\n  basePartCol = lamanteHsl2rgb(vec3(waveHue, 1.0, 0.55)) * cfWeave;\n}\nvec4 diffuseColor = vec4( basePartCol, opacity );"
+                                    "#include <map_fragment>",
+                                    "#include <map_fragment>\n#ifdef USE_MAP\nfloat lamTexLum = dot(sampledDiffuseColor.rgb, vec3(0.299, 0.587, 0.114));\n" + texMixExpr + "\n#endif\nif (carRainbowEnabled > 0.5) {\n  float waveHue = fract(vLamanteLocalPos.z * 0.32 + vLamanteLocalPos.x * 0.25 + vLamanteLocalPos.y * 0.2 - carRainbowTime * 0.9 + " + phaseOff + ");\n  diffuseColor.rgb = lamanteHsl2rgb(vec3(waveHue, 1.0, 0.55));\n}"
                                 );
                                 e.fragmentShader = e.fragmentShader.replace(
                                     "vec3 totalEmissiveRadiance = emissive;",
-                                    "vec3 totalEmissiveRadiance = emissive;\nif (carRainbowEnabled > 0.5) {\n  float glowHue = fract(vLamanteLocalPos.z * 0.32 + vLamanteLocalPos.x * 0.25 - carRainbowTime * 0.9 + 0.35);\n  float waveCrest = 0.75 + 0.45 * sin(vLamanteLocalPos.z * 4.5 - carRainbowTime * 7.5);\n  totalEmissiveRadiance += lamanteHsl2rgb(vec3(glowHue, 1.0, 0.55)) * waveCrest;\n}"
+                                    "vec3 totalEmissiveRadiance = emissive;\nif (carRainbowEnabled > 0.5) {\n  float glowHue = fract(vLamanteLocalPos.z * 0.32 + vLamanteLocalPos.x * 0.25 + vLamanteLocalPos.y * 0.2 - carRainbowTime * 0.9 + " + phaseOff + ");\n  float waveCrest = 0.78 + 0.48 * sin(vLamanteLocalPos.z * 4.5 - carRainbowTime * 7.5);\n  totalEmissiveRadiance += lamanteHsl2rgb(vec3(glowHue, 1.0, 0.55)) * waveCrest;\n}"
                                 );
                             }
                             e.uniforms.carRainbowEnabled = rEn;
@@ -26825,24 +26860,419 @@
                         mat.needsUpdate = !0;
                     };
                     this._attachRainbowWaveShader = attachRainbowWaveShader;
-                    i = Array.isArray(Nv(this, tv, "f").material) ? Nv(this, tv, "f").material : [Nv(this, tv, "f").material];
-                    for (let e = 0; e < i.length; ++e) {
-                        const t = i[e];
-                        "Main" == t.name ? attachRainbowWaveShader(t, !0, n, Nv(this, sv, "f"), this._rainbowUniform, this._rainbowTimeUniform)
-                        : "Metal" == t.name ? attachRainbowWaveShader(t, !1, n, Nv(this, sv, "f"), this._rainbowUniform, this._rainbowTimeUniform)
-                        : "BrakeLight" == t.name && Iv(this, rv, t, "f")
-                    }
+                    this._setupDriftSmoke = () => {
+                        if (this._driftSmokeMesh) return;
+                        const rendererObj = Nv(this, $g, "f");
+                        if (!rendererObj || !rendererObj.scene) return;
+                        if (!Pg._driftSmokeTex) {
+                            const sc = document.createElement("canvas");
+                            sc.width = 128;
+                            sc.height = 128;
+                            const sctx = sc.getContext("2d");
+                            if (sctx) {
+                                const rg = sctx.createRadialGradient(64, 64, 4, 64, 64, 60);
+                                rg.addColorStop(0, "rgba(245,248,252,0.88)");
+                                rg.addColorStop(0.32, "rgba(232,236,242,0.72)");
+                                rg.addColorStop(0.65, "rgba(210,216,225,0.38)");
+                                rg.addColorStop(0.88, "rgba(190,196,206,0.12)");
+                                rg.addColorStop(1, "rgba(180,185,195,0)");
+                                sctx.fillStyle = rg;
+                                sctx.fillRect(0, 0, 128, 128);
+                            }
+                            const stex = new Cn(sc);
+                            stex.needsUpdate = !0;
+                            Pg._driftSmokeTex = stex;
+                        }
+                        const sGeom = new ca(1, 1);
+                        sGeom.rotateX(Math.PI);
+                        const sMat = new ar({
+                            map: Pg._driftSmokeTex,
+                            transparent: !0,
+                            opacity: 0.52,
+                            depthWrite: !1,
+                            side: M,
+                            color: 15921906
+                        });
+                        const maxClouds = 320;
+                        const instMesh = new Sl(sGeom, sMat, maxClouds);
+                        instMesh.frustumCulled = !1;
+                        const zeroMat = (new ui).makeScale(0, 0, 0);
+                        for (let k = 0; k < maxClouds; k++) instMesh.setMatrixAt(k, zeroMat);
+                        instMesh.instanceMatrix.needsUpdate = !0;
+                        rendererObj.scene.add(instMesh);
+                        this._driftSmokeMesh = instMesh;
+                        this._driftSmokeParticles = [];
+                        this._driftSmokeZeroMat = zeroMat;
+                        this._driftSmokeUpVec = new Un(0, 1, 0);
+                        this._driftSmokeSpawnAcc = 0;
+                    };
+                    this._setupDriftSmoke();
+                    this._updateDriftSmoke = (dt, isDrifting, wPos2, wPos3, carQuat) => {
+                        if (!this._driftSmokeMesh) return;
+                        const rendererObj = Nv(this, $g, "f");
+                        const stepDt = dt > 0 ? Math.min(dt, 0.1) : 0;
+                        const parts = this._driftSmokeParticles;
+                        if (isDrifting && stepDt > 0) {
+                            this._driftSmokeSpawnAcc = (this._driftSmokeSpawnAcc || 0) + stepDt;
+                            const spawnInterval = 0.011;
+                            const backDir = (new Un(0, 0, -1)).applyQuaternion(carQuat);
+                            while (this._driftSmokeSpawnAcc >= spawnInterval) {
+                                this._driftSmokeSpawnAcc -= spawnInterval;
+                                const tires = [wPos2, wPos3];
+                                for (let ti = 0; ti < 2; ti++) {
+                                    const tp = tires[ti];
+                                    if (!tp) continue;
+                                    parts.push({
+                                        x: tp.x + backDir.x * 0.25 + (Math.random() - 0.5) * 0.28,
+                                        y: tp.y - 0.06 + Math.random() * 0.14,
+                                        z: tp.z + backDir.z * 0.25 + (Math.random() - 0.5) * 0.28,
+                                        vx: backDir.x * (1.2 + Math.random() * 1.4) + (Math.random() - 0.5) * 1.3,
+                                        vy: 0.55 + Math.random() * 0.75,
+                                        vz: backDir.z * (1.2 + Math.random() * 1.4) + (Math.random() - 0.5) * 1.3,
+                                        rot: Math.random() * Math.PI * 2,
+                                        vRot: (Math.random() - 0.5) * 2.4,
+                                        age: 0,
+                                        maxAge: 0.95 + Math.random() * 0.45,
+                                        baseScale: 0.48 + Math.random() * 0.25
+                                    });
+                                }
+                                if (parts.length > 320) parts.splice(0, parts.length - 320);
+                            }
+                        }
+                        for (let k = parts.length - 1; k >= 0; k--) {
+                            const p = parts[k];
+                            p.age += stepDt;
+                            if (p.age >= p.maxAge) {
+                                parts.splice(k, 1);
+                                continue;
+                            }
+                            p.vx *= Math.max(0, 1 - 1.8 * stepDt);
+                            p.vz *= Math.max(0, 1 - 1.8 * stepDt);
+                            p.vy += 0.35 * stepDt;
+                            p.x += p.vx * stepDt;
+                            p.y += p.vy * stepDt;
+                            p.z += p.vz * stepDt;
+                            p.rot += p.vRot * stepDt;
+                        }
+                        if (0 === parts.length) {
+                            this._driftSmokeMesh.visible = !1;
+                            return;
+                        }
+                        this._driftSmokeMesh.visible = !0;
+                        const camPos = rendererObj && rendererObj.camera ? rendererObj.camera.position : new Un(0, 5, 5);
+                        const count = this._driftSmokeMesh.count;
+                        for (let k = 0; k < count; k++) {
+                            if (k < parts.length) {
+                                const p = parts[parts.length - 1 - k];
+                                const lifeRatio = p.age / p.maxAge;
+                                const grow = p.baseScale + 2.15 * Math.pow(lifeRatio, 0.65);
+                                const fadeScale = lifeRatio > 0.72 ? (1 - (lifeRatio - 0.72) / 0.28) : 1;
+                                const s = Math.max(0.01, grow * fadeScale);
+                                const m = new ui;
+                                m.lookAt(new Un(p.x, p.y, p.z), camPos, this._driftSmokeUpVec);
+                                m.setPosition(p.x, p.y, p.z);
+                                m.multiply((new ui).makeRotationZ(p.rot));
+                                m.scale(new Un(s, s, s));
+                                this._driftSmokeMesh.setMatrixAt(k, m);
+                            } else {
+                                this._driftSmokeMesh.setMatrixAt(k, this._driftSmokeZeroMat);
+                            }
+                        }
+                        this._driftSmokeMesh.instanceMatrix.needsUpdate = !0;
+                    };
+                    this._setupBackfireRig = bodyObj => {
+                        this._backfireRig = null;
+                        if (!bodyObj) return;
+                        const oldRig = bodyObj.getObjectByName("LamanteBackfireRig");
+                        if (oldRig) bodyObj.remove(oldRig);
+                        if (!Pg._flamePlumeTex) {
+                            const c1 = document.createElement("canvas");
+                            c1.width = 256;
+                            c1.height = 256;
+                            const ctx1 = c1.getContext("2d");
+                            if (ctx1) {
+                                for (let y = 0; y < 256; y++) {
+                                    const v = y / 255;
+                                    const halfW = 128 * (0.38 + 0.62 * Math.sin(Math.pow(v, 0.55) * Math.PI * 0.92));
+                                    const g = ctx1.createLinearGradient(128 - halfW, y, 128 + halfW, y);
+                                    const fadeL = Math.pow(1 - v, 0.45);
+                                    let rCore = 255, gCore = 255, bCore = 240;
+                                    let rMid = 255, gMid = 165, bMid = 20;
+                                    let rEdge = 245, gEdge = 35, bEdge = 0;
+                                    if (v > 0.25) {
+                                        const t = Math.min(1, (v - 0.25) / 0.75);
+                                        gCore = Math.round(255 - 110 * t);
+                                        bCore = Math.round(240 * Math.max(0, 1 - t * 2.2));
+                                        gMid = Math.round(165 * (1 - t * 0.72));
+                                        bMid = Math.round(20 * (1 - t));
+                                    }
+                                    g.addColorStop(0, "rgba(" + rEdge + "," + gEdge + "," + bEdge + ",0)");
+                                    g.addColorStop(0.22, "rgba(" + rEdge + "," + gEdge + "," + bEdge + "," + (0.55 * fadeL).toFixed(3) + ")");
+                                    g.addColorStop(0.38, "rgba(" + rMid + "," + gMid + "," + bMid + "," + (0.92 * fadeL).toFixed(3) + ")");
+                                    g.addColorStop(0.5, "rgba(" + rCore + "," + gCore + "," + bCore + "," + (1.0 * fadeL).toFixed(3) + ")");
+                                    g.addColorStop(0.62, "rgba(" + rMid + "," + gMid + "," + bMid + "," + (0.92 * fadeL).toFixed(3) + ")");
+                                    g.addColorStop(0.78, "rgba(" + rEdge + "," + gEdge + "," + bEdge + "," + (0.55 * fadeL).toFixed(3) + ")");
+                                    g.addColorStop(1, "rgba(" + rEdge + "," + gEdge + "," + bEdge + ",0)");
+                                    ctx1.fillStyle = g;
+                                    ctx1.fillRect(0, y, 256, 1);
+                                }
+                            }
+                            const tex1 = new Cn(c1);
+                            tex1.needsUpdate = !0;
+                            Pg._flamePlumeTex = tex1;
+
+                            const c2 = document.createElement("canvas");
+                            c2.width = 128;
+                            c2.height = 128;
+                            const ctx2 = c2.getContext("2d");
+                            if (ctx2) {
+                                const rg = ctx2.createRadialGradient(64, 64, 2, 64, 64, 62);
+                                rg.addColorStop(0, "rgba(255,255,230,1)");
+                                rg.addColorStop(0.28, "rgba(255,210,60,0.95)");
+                                rg.addColorStop(0.58, "rgba(255,95,10,0.75)");
+                                rg.addColorStop(0.85, "rgba(220,20,0,0.28)");
+                                rg.addColorStop(1, "rgba(140,0,0,0)");
+                                ctx2.fillStyle = rg;
+                                ctx2.fillRect(0, 0, 128, 128);
+                            }
+                            const tex2 = new Cn(c2);
+                            tex2.needsUpdate = !0;
+                            Pg._fireballTex = tex2;
+
+                            const plumePlane = new ca(1, 1);
+                            plumePlane.translate(0, -0.5, 0);
+                            plumePlane.rotateX(Math.PI / 2);
+                            plumePlane.userData = { sharedGeom: !0 };
+                            Pg._backfirePlumeGeom = plumePlane;
+
+                            const puffPlane1 = new ca(1, 1);
+                            puffPlane1.userData = { sharedGeom: !0 };
+                            const puffPlane2 = new ca(1, 1);
+                            puffPlane2.rotateY(Math.PI / 2);
+                            puffPlane2.userData = { sharedGeom: !0 };
+                            const puffPlane3 = new ca(1, 1);
+                            puffPlane3.rotateX(Math.PI / 2);
+                            puffPlane3.userData = { sharedGeom: !0 };
+                            Pg._backfirePuffGeoms = [puffPlane1, puffPlane2, puffPlane3];
+                        }
+                        const exhausts = (bodyObj.userData && bodyObj.userData.exhausts) || [
+                            { x: -0.16, y: -0.22, z: -1.85 },
+                            { x: 0.16, y: -0.22, z: -1.85 }
+                        ];
+                        const rigGroup = new Ws;
+                        rigGroup.name = "LamanteBackfireRig";
+                        rigGroup.visible = !1;
+                        const nozzles = [];
+                        for (let idx = 0; idx < exhausts.length; idx++) {
+                            const ex = exhausts[idx];
+                            const nozzleGroup = new Ws;
+                            nozzleGroup.position.set(ex.x, ex.y, ex.z);
+                            nozzleGroup.rotation.x = 0.13;
+                            rigGroup.add(nozzleGroup);
+
+                            const outerGroup = new Ws;
+                            const outerMat = new ar({
+                                map: Pg._flamePlumeTex,
+                                transparent: !0,
+                                opacity: 0.95,
+                                blending: 2,
+                                depthWrite: !1,
+                                side: M,
+                                color: 16750848
+                            });
+                            for (let a = 0; a < 4; a++) {
+                                const pm = new Br(Pg._backfirePlumeGeom, outerMat);
+                                pm.rotation.z = (a * Math.PI) / 4;
+                                pm.frustumCulled = !1;
+                                outerGroup.add(pm);
+                            }
+                            nozzleGroup.add(outerGroup);
+
+                            const coreGroup = new Ws;
+                            const coreMat = new ar({
+                                map: Pg._flamePlumeTex,
+                                transparent: !0,
+                                opacity: 1.0,
+                                blending: 2,
+                                depthWrite: !1,
+                                side: M,
+                                color: 16775380
+                            });
+                            for (let a = 0; a < 2; a++) {
+                                const cm = new Br(Pg._backfirePlumeGeom, coreMat);
+                                cm.rotation.z = Math.PI / 8 + (a * Math.PI) / 2;
+                                cm.frustumCulled = !1;
+                                coreGroup.add(cm);
+                            }
+                            nozzleGroup.add(coreGroup);
+
+                            const flashMat = new ar({
+                                map: Pg._fireballTex,
+                                transparent: !0,
+                                opacity: 1.0,
+                                blending: 2,
+                                depthWrite: !1,
+                                side: M,
+                                color: 16773320
+                            });
+                            const flashMesh = new Br(Pg._backfirePuffGeoms[0], flashMat);
+                            flashMesh.position.set(0, 0, -0.04);
+                            flashMesh.frustumCulled = !1;
+                            nozzleGroup.add(flashMesh);
+
+                            const puffs = [];
+                            const puffCount = 12;
+                            for (let p = 0; p < puffCount; p++) {
+                                const puffGroup = new Ws;
+                                const puffMat = new ar({
+                                    map: Pg._fireballTex,
+                                    transparent: !0,
+                                    opacity: 0.9,
+                                    blending: 2,
+                                    depthWrite: !1,
+                                    side: M,
+                                    color: 16744448
+                                });
+                                for (let gIdx = 0; gIdx < 3; gIdx++) {
+                                    const qm = new Br(Pg._backfirePuffGeoms[gIdx], puffMat);
+                                    qm.frustumCulled = !1;
+                                    puffGroup.add(qm);
+                                }
+                                nozzleGroup.add(puffGroup);
+                                puffs.push({
+                                    group: puffGroup,
+                                    mat: puffMat,
+                                    phase: p / puffCount,
+                                    speed: 2.3 + (p % 4) * 0.32,
+                                    seed: p * 2.17 + idx * 3.7
+                                });
+                            }
+                            nozzles.push({
+                                nozzleGroup: nozzleGroup,
+                                outerGroup: outerGroup,
+                                outerMat: outerMat,
+                                coreGroup: coreGroup,
+                                coreMat: coreMat,
+                                flashMesh: flashMesh,
+                                flashMat: flashMat,
+                                puffs: puffs,
+                                seed: idx * 1.9
+                            });
+                        }
+                        bodyObj.add(rigGroup);
+                        this._backfireRig = { group: rigGroup, nozzles: nozzles };
+                        this._backfireIntensity = 0;
+                        this._backfireHoldTimer = 0;
+                        this._backfireBurst = 1;
+                        this._wasGasPressed = !1;
+                    };
+                    this._updateBackfire = (dt, ctrls) => {
+                        if (!this._backfireRig) return;
+                        const isBackfireOn = "false" !== localStorage.getItem("lamante_back_fire");
+                        const gasPressed = !!(ctrls && ctrls.up);
+                        const stepDt = dt > 0 ? Math.min(dt, 0.1) : 0.016;
+                        if (isBackfireOn && gasPressed) {
+                            if (!this._wasGasPressed) {
+                                this._backfireHoldTimer = 0.45;
+                                this._backfireBurst = 1.48;
+                            } else {
+                                this._backfireHoldTimer = Math.max(this._backfireHoldTimer || 0, 0.20);
+                            }
+                        }
+                        this._wasGasPressed = gasPressed;
+                        this._backfireHoldTimer = Math.max(0, (this._backfireHoldTimer || 0) - stepDt);
+                        this._backfireBurst = 1 + ((this._backfireBurst || 1) - 1) * Math.exp(-5 * stepDt);
+                        const active = isBackfireOn && (gasPressed || this._backfireHoldTimer > 0);
+                        const target = active ? 1 : 0;
+                        const rate = active ? Math.min(1, 22 * stepDt) : Math.min(1, 10 * stepDt);
+                        this._backfireIntensity = (this._backfireIntensity || 0) + (target - (this._backfireIntensity || 0)) * rate;
+                        if (!isBackfireOn || this._backfireIntensity < 0.015) {
+                            this._backfireRig.group.visible = !1;
+                            return;
+                        }
+                        this._backfireRig.group.visible = !0;
+                        const intensity = this._backfireIntensity;
+                        const burst = this._backfireBurst || 1;
+                        const tNow = performance.now() * 0.001;
+                        const nozzles = this._backfireRig.nozzles;
+                        for (let i = 0; i < nozzles.length; i++) {
+                            const nz = nozzles[i];
+                            const f1 = 0.88 + 0.24 * Math.sin(tNow * 43 + nz.seed) + 0.14 * Math.cos(tNow * 67 + nz.seed * 2);
+                            const f2 = 0.90 + 0.22 * Math.cos(tNow * 53 + nz.seed);
+                            const outerW = 0.68 * intensity * burst * f2;
+                            const outerL = 2.45 * intensity * burst * f1;
+                            nz.outerGroup.scale.set(outerW, outerW, outerL);
+                            nz.outerGroup.rotation.z = tNow * 6.5 * (i % 2 === 0 ? 1 : -1);
+                            nz.outerMat.opacity = Math.min(1, 0.95 * intensity);
+
+                            const coreW = 0.36 * intensity * burst * f1;
+                            const coreL = 1.55 * intensity * burst * f2;
+                            nz.coreGroup.scale.set(coreW, coreW, coreL);
+                            nz.coreGroup.rotation.z = -tNow * 9.0 * (i % 2 === 0 ? 1 : -1);
+                            nz.coreMat.opacity = Math.min(1, intensity);
+
+                            const flashS = 0.56 * intensity * burst * f1;
+                            nz.flashMesh.scale.set(flashS, flashS, flashS);
+                            nz.flashMesh.rotation.z = tNow * 12 + nz.seed;
+                            nz.flashMat.opacity = Math.min(1, intensity);
+
+                            for (let p = 0; p < nz.puffs.length; p++) {
+                                const pf = nz.puffs[p];
+                                pf.phase = (pf.phase + pf.speed * stepDt) % 1;
+                                const ph = pf.phase;
+                                const zPos = -ph * 2.95 * burst;
+                                const xJit = Math.sin(tNow * 19 + pf.seed) * 0.16 * ph;
+                                const yJit = ph * 0.24 + Math.cos(tNow * 23 + pf.seed) * 0.12 * ph;
+                                pf.group.position.set(xJit, yJit, zPos);
+                                pf.group.rotation.set(tNow * 5 + pf.seed, tNow * 7 - pf.seed, tNow * 9 + pf.seed);
+                                const env = Math.sin(Math.pow(ph, 0.65) * Math.PI);
+                                const pScale = (0.28 + 0.72 * env) * intensity * burst;
+                                pf.group.scale.set(pScale, pScale, pScale * 1.25);
+                                if (ph < 0.24) {
+                                    pf.mat.color.setHex(16774060);
+                                } else if (ph < 0.62) {
+                                    pf.mat.color.setHex(16742400);
+                                } else {
+                                    pf.mat.color.setHex(16719872);
+                                }
+                                pf.mat.opacity = Math.max(0, (1 - Math.pow(ph, 1.3)) * 0.92 * intensity);
+                            }
+                        }
+                    };
+                    this._bindBodyShaders = bodyObj => {
+                        Iv(this, rv, null, "f");
+                        this._brakeLightMats = [];
+                        if (!bodyObj) return;
+                        bodyObj.traverse((node => {
+                            if (!node.material) return;
+                            const mats = Array.isArray(node.material) ? node.material : [node.material];
+                            for (let e = 0; e < mats.length; ++e) {
+                                const t = mats[e];
+                                const role = (t.userData && t.userData.lamanteRole) || t.name;
+                                if ("Main" == role) {
+                                    attachRainbowWaveShader(t, "Main", n, Nv(this, sv, "f"), this._rainbowUniform, this._rainbowTimeUniform);
+                                } else if ("Primary" == role || "Secondary" == role || "Metal" == role || "Rim" == role) {
+                                    attachRainbowWaveShader(t, role, n, Nv(this, sv, "f"), this._rainbowUniform, this._rainbowTimeUniform);
+                                } else if ("BrakeLight" == role) {
+                                    Iv(this, rv, t, "f");
+                                    this._brakeLightMats.push(t);
+                                }
+                            }
+                        }));
+                        this._setupBackfireRig(bodyObj);
+                    };
+                    this._bindBodyShaders(Nv(this, tv, "f"));
                     if (null != Nv(this, nv, "f")) {
                         const suspMats = Array.isArray(Nv(this, nv, "f").material) ? Nv(this, nv, "f").material : [Nv(this, nv, "f").material];
                         suspMats.forEach((m => {
-                            "Metal" == m.name && attachRainbowWaveShader(m, !1, n, Nv(this, sv, "f"), this._rainbowUniform, this._rainbowTimeUniform);
+                            "Metal" == m.name && attachRainbowWaveShader(m, "Metal", n, Nv(this, sv, "f"), this._rainbowUniform, this._rainbowTimeUniform);
                         }));
                     }
                     Nv(this, ev, "f").children.forEach((ch => {
-                        if (ch != Nv(this, tv, "f") && ch != Nv(this, nv, "f")) {
+                        if (ch != Nv(this, tv, "f") && ch != Nv(this, nv, "f") && ch.material) {
                             const wMats = Array.isArray(ch.material) ? ch.material : [ch.material];
                             wMats.forEach((m => {
-                                ("Rim" == m.name || "Metal" == m.name) && attachRainbowWaveShader(m, !1, n, Nv(this, sv, "f"), this._rainbowUniform, this._rainbowTimeUniform);
+                                ("Rim" == m.name || "Metal" == m.name) && attachRainbowWaveShader(m, m.name, n, Nv(this, sv, "f"), this._rainbowUniform, this._rainbowTimeUniform);
                             }));
                         }
                     }));
@@ -26878,7 +27308,12 @@
                     }
                 }
                 )),
-                Nv(this, nv, "f").updateMorphTargets(),
+                Nv(this, nv, "f").updateMorphTargets();
+                {
+                    const isCustomGlb = !!(Nv(this, tv, "f") && Nv(this, tv, "f").userData && Nv(this, tv, "f").userData.isCustomGlb);
+                    if (Nv(this, nv, "f")) Nv(this, nv, "f").visible = !isCustomGlb;
+                    Nv(this, iv, "f").forEach((w => { w.visible = !isCustomGlb; }));
+                }
                 null != Nv(this, Xg, "f") && (null === (h = Nv(this, Gg, "f")) || void 0 === h || h.controlCar(Nv(this, qg, "f").id, Nv(this, Xg, "f").up, Nv(this, Xg, "f").right, Nv(this, Xg, "f").down, Nv(this, Xg, "f").left),
                 Nv(this, Xg, "f").addChangeCallback(Iv(this, gv, (e => {
                     var t;
@@ -26893,15 +27328,20 @@
                 Nv(this, $g, "f").scene.remove(Nv(this, Hg, "f").camera),
                 Nv(this, $g, "f").scene.remove(Nv(this, Vg, "f").camera),
                 null === (e = Nv(this, mv, "f")) || void 0 === e || e.dispose(),
+                this._driftSmokeMesh && (this._driftSmokeMesh.geometry.dispose(),
+                this._driftSmokeMesh.material.dispose(),
+                this._driftSmokeMesh.dispose && this._driftSmokeMesh.dispose(),
+                Nv(this, $g, "f").scene.remove(this._driftSmokeMesh),
+                this._driftSmokeMesh = null),
                 Nv(this, uv, "f").forEach((e => {
                     e.dispose()
                 }
                 )),
                 Nv(this, uv, "f").length = 0,
-                null != Nv(this, ev, "f") && (Nv(this, ev, "f").children.forEach((e => {
+                null != Nv(this, ev, "f") && (Nv(this, ev, "f").traverse((e => {
                     const t = e;
-                    Array.isArray(t.material) ? t.material.forEach((e => e.dispose())) : t.material.dispose(),
-                    t.geometry.dispose()
+                    t.material && (Array.isArray(t.material) ? t.material.forEach((e => e.dispose())) : t.material.dispose()),
+                    t.geometry && !t.userData?.sharedGeom && t.geometry.dispose()
                 }
                 )),
                 Nv(this, $g, "f").scene.remove(Nv(this, ev, "f"))),
@@ -26970,39 +27410,52 @@
             setCarModel(modelId) {
                 if (!Pg.carModels || !Pg.carModels[modelId]) return;
                 const oldBody = Nv(this, tv, "f");
-                const newBody = Pg.carModels[modelId].clone();
-                newBody.material = Array.isArray(newBody.material) ? newBody.material.map((m => m.clone())) : newBody.material.clone();
-                newBody.castShadow = !0;
-                newBody.receiveShadow = !0;
-                newBody.frustumCulled = !1;
+                const newBody = this._cloneCarHierarchy(Pg.carModels[modelId]);
                 if (oldBody) {
                     newBody.matrixAutoUpdate = !1;
                     newBody.matrix.copy(oldBody.matrix);
                     Nv(this, ev, "f").remove(oldBody);
-                    Array.isArray(oldBody.material) ? oldBody.material.forEach((m => m.dispose())) : oldBody.material.dispose();
-                    oldBody.geometry.dispose();
+                    oldBody.traverse((node => {
+                        if (node.material) {
+                            Array.isArray(node.material) ? node.material.forEach((m => m.dispose())) : node.material.dispose();
+                        }
+                    }));
                 }
                 Nv(this, ev, "f").add(newBody);
                 Iv(this, tv, newBody, "f");
-                Iv(this, rv, null, "f");
-                const mats = Array.isArray(newBody.material) ? newBody.material : [newBody.material];
-                for (let e = 0; e < mats.length; ++e) {
-                    const t = mats[e];
-                    "Main" == t.name ? this._attachRainbowWaveShader(t, !0, Nv(this, ov, "f"), Nv(this, sv, "f"), this._rainbowUniform, this._rainbowTimeUniform)
-                    : "Metal" == t.name ? this._attachRainbowWaveShader(t, !1, Nv(this, ov, "f"), Nv(this, sv, "f"), this._rainbowUniform, this._rainbowTimeUniform)
-                    : "BrakeLight" == t.name && Iv(this, rv, t, "f");
-                }
+                const isCustomGlb = !!(newBody.userData && newBody.userData.isCustomGlb);
+                if (Nv(this, nv, "f")) Nv(this, nv, "f").visible = !isCustomGlb;
+                if (Nv(this, iv, "f")) Nv(this, iv, "f").forEach((w => { w.visible = !isCustomGlb; }));
+                this._bindBodyShaders(newBody);
                 this.setColors(this._baseColors || Nv(this, lv, "f"));
             }
             setColors(e) {
                 this._baseColors = e;
                 this._rainbowWasActive = !1;
                 if (Nv(this, sv, "f").value = (new Un).setFromColor(e.secondary),
-                null != Nv(this, tv, "f") && Array.isArray(Nv(this, tv, "f").material))
-                    for (let t = 0; t < Nv(this, tv, "f").material.length; ++t) {
-                        const n = Nv(this, tv, "f").material[t];
-                        "Main" == n.name ? (n.color.set(e.primary), n.emissive && n.emissive.setHex(0)) : "Metal" == n.name && (n.color.set(e.frame), n.emissive && n.emissive.setHex(0))
-                    }
+                null != Nv(this, tv, "f")) {
+                    Nv(this, tv, "f").traverse((node => {
+                        if (!node.material) return;
+                        const mats = Array.isArray(node.material) ? node.material : [node.material];
+                        for (let t = 0; t < mats.length; ++t) {
+                            const n = mats[t];
+                            const role = (n.userData && n.userData.lamanteRole) || n.name;
+                            if ("Main" == role || "Primary" == role) {
+                                n.color && n.color.set(e.primary);
+                                n.emissive && n.emissive.setHex(0);
+                            } else if ("Secondary" == role) {
+                                n.color && n.color.set(e.secondary);
+                                n.emissive && n.emissive.setHex(0);
+                            } else if ("Metal" == role) {
+                                n.color && n.color.set(e.frame);
+                                n.emissive && n.emissive.setHex(0);
+                            } else if ("Rim" == role) {
+                                n.color && n.color.set(e.rims);
+                                n.emissive && n.emissive.setHex(0);
+                            }
+                        }
+                    }));
+                }
                 if (null != Nv(this, nv, "f") && !Array.isArray(Nv(this, nv, "f").material)) {
                     const t = Nv(this, nv, "f").material;
                     "Metal" == t.name && (t.color.set(e.frame), t.emissive && t.emissive.setHex(0))
@@ -27036,11 +27489,17 @@
             }
             setOpacity(e) {
                 var t;
-                null === (t = Nv(this, ev, "f")) || void 0 === t || t.children.forEach((t => {
+                null === (t = Nv(this, ev, "f")) || void 0 === t || t.traverse((t => {
+                    if (!t.material) return;
                     const n = t;
                     let i;
                     i = Array.isArray(n.material) ? n.material : [n.material],
                     i.forEach((t => {
+                        if (t.userData && t.userData.origTransparent && e >= 1) {
+                            t.opacity = t.userData.origOpacity;
+                            t.transparent = !0;
+                            return;
+                        }
                         t.opacity = e;
                         const n = e < 1;
                         t.needsUpdate = n != t.transparent,
@@ -27083,11 +27542,47 @@
                     null === (t = Nv(this, mv, "f")) || void 0 === t || t.update(e);
                     const r = this.getMatrix4()
                       , a = this.getQuaternion();
+                    const currPos = this.getPosition();
+                    let forwardDeltaDist = 0;
+                    let lateralDeltaDist = 0;
+                    if (this._prevCarPos) {
+                        const dx = currPos.x - this._prevCarPos.x;
+                        const dy = currPos.y - this._prevCarPos.y;
+                        const dz = currPos.z - this._prevCarPos.z;
+                        const distSq = dx * dx + dy * dy + dz * dz;
+                        if (distSq > 1e-10 && distSq < 25) {
+                            const fwd = (new Un(0, 0, 1)).applyQuaternion(a);
+                            const rightVec = (new Un(-1, 0, 0)).applyQuaternion(a);
+                            forwardDeltaDist = dx * fwd.x + dy * fwd.y + dz * fwd.z;
+                            lateralDeltaDist = dx * rightVec.x + dy * rightVec.y + dz * rightVec.z;
+                        }
+                    }
+                    this._prevCarPos = currPos;
+                    const ctrls = this.getControls() || { up: !1, down: !1, left: !1, right: !1 };
+                    const isPlayerCar = null != Nv(this, Xg, "f");
+                    const isDriftMode = isPlayerCar && "true" === localStorage.getItem("lamante_drift_mode");
+                    const isBackSmoke = isDriftMode && "true" === localStorage.getItem("lamante_back_smoke");
+                    const totalStepDist = Math.hypot(forwardDeltaDist, lateralDeltaDist);
+                    const slipRatio = totalStepDist > 1e-4 ? Math.abs(lateralDeltaDist) / totalStepDist : 0;
+                    const speedKmh = Math.abs(this.getSpeedKmh());
+                    const isMoving = speedKmh > 5 || totalStepDist > 0.003;
+                    this._visualDriftYaw = 0;
+
                     Nv(this, tv, "f").matrixAutoUpdate = !1,
                     Nv(this, tv, "f").matrix.copy(r),
                     Nv(this, tv, "f").matrix.multiply((new ui).makeTranslation(0, Pg.massOffset, 0)),
                     Nv(this, nv, "f").matrixAutoUpdate = !1,
                     Nv(this, nv, "f").matrix.copy(Nv(this, tv, "f").matrix);
+                    const isCustomGlb = !!(Nv(this, tv, "f").userData && Nv(this, tv, "f").userData.isCustomGlb);
+                    Nv(this, nv, "f").visible = !isCustomGlb;
+
+                    const targetSteer = (ctrls.left ? 0.35 : 0) + (ctrls.right ? -0.35 : 0);
+                    const steerLerp = e > 0 ? Math.min(1, 10 * e) : 1;
+                    this._customSteerAngle = (this._customSteerAngle || 0) + (targetSteer - (this._customSteerAngle || 0)) * steerLerp;
+                    const isDriftingNow = isDriftMode && this.hasStarted() && (
+                        (isMoving && (ctrls.left || ctrls.right || slipRatio > 0.09)) ||
+                        ((ctrls.up || ctrls.down) && (ctrls.left || ctrls.right))
+                    );
                     const o = 4;
                     for (let t = 0; t < o; t++) {
                         const r = Nv(this, qg, "f").wheelInContact[t]
@@ -27109,13 +27604,40 @@
                           , l = new Dn(Nv(this, qg, "f").wheelQuaternion[t].x,Nv(this, qg, "f").wheelQuaternion[t].y,Nv(this, qg, "f").wheelQuaternion[t].z,Nv(this, qg, "f").wheelQuaternion[t].w)
                           , c = Nv(this, qg, "f").wheelRotation[t];
                         l.multiply((new Dn).setFromAxisAngle(new Un(-1,0,0), Nv(this, Qg, "f")[t] - c)),
+                        Nv(this, iv, "f")[t].visible = !isCustomGlb,
                         Nv(this, iv, "f")[t].position.set(s.x, s.y, s.z),
                         Nv(this, iv, "f")[t].quaternion.set(l.x, l.y, l.z, l.w);
                         const h = Nv(this, qg, "f").wheelSuspensionLength[t]
                           , d = Nv(this, qg, "f").wheelSkidInfo[t];
                         Nv(this, nv, "f").morphTargetInfluences || (Nv(this, nv, "f").morphTargetInfluences = []),
-                        Nv(this, nv, "f").morphTargetInfluences[t] = 2 * h + .06,
-                        e > 0 && (null === (i = Nv(this, dv, "f")) || void 0 === i ? void 0 : i.getSettingBoolean(Jh.SkidmarksEnabled)) && t < Nv(this, uv, "f").length && r && o > .06 && d < .5 && 0 == Nv(this, fv, "f")[t] && Nv(this, uv, "f")[t].spawn(s.x, s.y, s.z, a)
+                        Nv(this, nv, "f").morphTargetInfluences[t] = 2 * h + .06;
+                        const forceDriftSkid = isDriftingNow && (2 === t || 3 === t) && r;
+                        e > 0 && (null === (i = Nv(this, dv, "f")) || void 0 === i ? void 0 : i.getSettingBoolean(Jh.SkidmarksEnabled)) && t < Nv(this, uv, "f").length && ((r && o > .06 && d < .5 && 0 == Nv(this, fv, "f")[t]) || forceDriftSkid) && Nv(this, uv, "f")[t].spawn(s.x, s.y, s.z, a)
+                    }
+                    if (isCustomGlb) {
+                        const bodyChildren = Nv(this, tv, "f").children;
+                        for (let k = 0; k < bodyChildren.length; k++) {
+                            const w = bodyChildren[k];
+                            if (w.userData && w.userData.isCustomWheel) {
+                                const t = w.userData.wheelIndex || 0;
+                                const wRadius = w.userData.radius || 0.29;
+                                const rollDelta = forwardDeltaDist / wRadius;
+                                const physDelta = Nv(this, Jg, "f")[t] * e;
+                                const stepAngle = Math.abs(physDelta) > Math.abs(rollDelta) ? physDelta : rollDelta;
+                                this._customWheelSpin[t] = (this._customWheelSpin[t] || 0) + stepAngle;
+                                w.rotation.order = "YXZ";
+                                w.rotation.x = this._customWheelSpin[t];
+                                w.rotation.y = (0 === t || 1 === t) ? this._customSteerAngle : 0;
+                                if (w.userData.basePos) {
+                                    w.position.set(w.userData.basePos.x, w.userData.basePos.y, w.userData.basePos.z);
+                                }
+                            }
+                        }
+                    }
+                    this._updateBackfire && this._updateBackfire(e, ctrls);
+                    if (this._updateDriftSmoke) {
+                        const wp = Nv(this, qg, "f").wheelPosition;
+                        this._updateDriftSmoke(e, isBackSmoke && isDriftingNow, wp && wp[2], wp && wp[3], a);
                     }
                     Nv(this, Cg, "m", Rv).call(this, Nv(this, qg, "f").brakeLightEnabled)
                 }
@@ -27136,7 +27658,9 @@
                     { id: "jesko", name: "Koenigsegg Jesko", spec: "1600 HP Twin-Turbo V8 • Swan-Neck Boomerang Aero" },
                     { id: "f1", name: "F1", spec: "1000+ HP Hybrid V6 Turbo • Ground-Effect & DRS Wing" },
                     { id: "huracan", name: "Lamborghini Huracán", spec: "640 HP Naturally Aspirated V10 • Hexagonal Aero Wedge" },
-                    { id: "chiron", name: "Bugatti Chiron", spec: "1500 HP Quad-Turbo W16 • Signature C-Line & Airbrake" }
+                    { id: "chiron", name: "Bugatti Chiron", spec: "1500 HP Quad-Turbo W16 • Signature C-Line & Airbrake" },
+                    { id: "ferrari296", name: "Ferrari 296 GTB", spec: "819 HP Twin-Turbo V6 Hybrid • Active Rear Aero" },
+                    { id: "funny", name: "Funny Car", spec: "Piston Cup Legend • 750 HP V8 Stock Car" }
                 ];
                 Pg.getSelectedCarModelId = function() {
                     const s = localStorage.getItem("lamante_car_model");
@@ -27147,6 +27671,7 @@
                     const found = Pg.carModelList.find((m => m.id === id));
                     return found ? found.name : "Classic Car";
                 };
+                Pg.carModels = {};
                 e.addResource();
                 (new fd).load("models/car.glb", (t => {
                     function n(e) {
@@ -27195,317 +27720,416 @@
                     Pg.models.wheelFR.geometry.rotateZ(Math.PI),
                     Pg.models.wheelBL.geometry.rotateZ(Math.PI),
                     Pg.models.wheelBR.geometry.rotateZ(Math.PI);
-                    {
-                        const baseChassis = Pg.models.chassis;
-                        const GeomCtor = baseChassis.geometry.constructor;
-                        const baseMats = Array.isArray(baseChassis.material) ? baseChassis.material : [baseChassis.material];
-                        const findMat = name => (baseMats.find((m => m.name === name)) || baseMats[0]).clone();
-                        const createCarMesh = buildFn => {
-                            const mMain = findMat("Main"); mMain.name = "Main"; mMain.roughness = 0.25; mMain.metalness = 0.15; mMain.side = 2;
-                            const mAir = findMat("AirIntake"); mAir.name = "AirIntake"; mAir.color.setRGB(0.03, 0.03, 0.04); mAir.roughness = 0.5; mAir.side = 2;
-                            const mMetal = findMat("Metal"); mMetal.name = "Metal"; mMetal.roughness = 0.32; mMetal.metalness = 0.35; mMetal.side = 2;
-                            const mBrake = findMat("BrakeLight"); mBrake.name = "BrakeLight"; mBrake.color.setRGB(0.85, 0.05, 0.05); mBrake.emissive.setRGB(0.35, 0.02, 0.02); mBrake.side = 2;
-                            const mHead = findMat("BrakeLight"); mHead.name = "HeadLight"; mHead.color.setRGB(0.95, 0.98, 1.0); mHead.emissive.setRGB(0.75, 0.88, 1.0); mHead.side = 2;
-                            const mGlass = findMat("AirIntake"); mGlass.name = "Glass"; mGlass.color.setRGB(0.05, 0.08, 0.14); mGlass.roughness = 0.1; mGlass.metalness = 0.4; mGlass.side = 2;
-                            const mats = [mMain, mAir, mMetal, mBrake, mHead, mGlass];
-                            const buckets = [0,1,2,3,4,5].map((() => ({ pos: [], norm: [], uv: [] })));
-                            const tri = (m, sec, p1, p2, p3) => {
-                                const ux = p2[0]-p1[0], uy = p2[1]-p1[1], uz = p2[2]-p1[2];
-                                const vx = p3[0]-p1[0], vy = p3[1]-p1[1], vz = p3[2]-p1[2];
-                                let nx = uy*vz - uz*vy, ny = uz*vx - ux*vz, nz = ux*vy - uy*vx;
-                                const l = Math.hypot(nx, ny, nz);
-                                if (l < 1e-7) return;
-                                nx /= l; ny /= l; nz /= l;
-                                const b = buckets[m];
-                                b.pos.push(p1[0],p1[1],p1[2], p2[0],p2[1],p2[2], p3[0],p3[1],p3[2]);
-                                b.norm.push(nx,ny,nz, nx,ny,nz, nx,ny,nz);
-                                const u = sec ? 0.32 : 0.05, v = sec ? 0.50 : 0.05;
-                                b.uv.push(u,v, u,v, u,v);
-                            };
-                            const quad = (m, sec, p1, p2, p3, p4) => {
-                                tri(m, sec, p1, p2, p3);
-                                tri(m, sec, p1, p3, p4);
-                            };
-                            const symTri = (m, sec, p1, p2, p3) => {
-                                tri(m, sec, p1, p2, p3);
-                                tri(m, sec, [-p1[0],p1[1],p1[2]], [-p3[0],p3[1],p3[2]], [-p2[0],p2[1],p2[2]]);
-                            };
-                            const symQuad = (m, sec, p1, p2, p3, p4) => {
-                                quad(m, sec, p1, p2, p3, p4);
-                                quad(m, sec, [-p1[0],p1[1],p1[2]], [-p4[0],p4[1],p4[2]], [-p3[0],p3[1],p3[2]], [-p2[0],p2[1],p2[2]]);
-                            };
-                            const loft = (sections, stripFn) => {
-                                for (let s = 0; s < sections.length - 1; s++) {
-                                    const sA = sections[s], sB = sections[s+1];
-                                    const nPts = Math.min(sA.pts.length, sB.pts.length);
-                                    for (let j = 0; j < nPts - 1; j++) {
-                                        const [m, sec] = stripFn(s, j);
-                                        const A = [sA.pts[j][0], sA.pts[j][1], sA.z];
-                                        const B = [sB.pts[j][0], sB.pts[j][1], sB.z];
-                                        const C = [sB.pts[j+1][0], sB.pts[j+1][1], sB.z];
-                                        const D = [sA.pts[j+1][0], sA.pts[j+1][1], sA.z];
-                                        symQuad(m, sec, A, D, C, B);
-                                    }
-                                }
-                            };
-                            const wheelFender = (xIn, xOut, zCenter, rIn, rOut, yPeakBoost, matTop, secTop, matOuter, secOuter) => {
-                                const segs = 7;
-                                const a0 = 0.14 * Math.PI, a1 = 0.86 * Math.PI;
-                                for (let k = 0; k < segs; k++) {
-                                    const tA = a0 + (a1 - a0) * (k / segs);
-                                    const tB = a0 + (a1 - a0) * ((k + 1) / segs);
-                                    const zInA = zCenter + Math.cos(tA) * rIn, yInA = -0.22 + Math.sin(tA) * rIn;
-                                    const zInB = zCenter + Math.cos(tB) * rIn, yInB = -0.22 + Math.sin(tB) * rIn;
-                                    const zOutA = zCenter + Math.cos(tA) * rOut, yOutA = -0.22 + Math.sin(tA) * rOut + yPeakBoost * Math.sin(tA);
-                                    const zOutB = zCenter + Math.cos(tB) * rOut, yOutB = -0.22 + Math.sin(tB) * rOut + yPeakBoost * Math.sin(tB);
-                                    symQuad(matTop, secTop, [xIn, yOutA + 0.02, zOutA], [xOut - 0.03, yOutA, zOutA], [xOut - 0.03, yOutB, zOutB], [xIn, yOutB + 0.02, zOutB]);
-                                    symQuad(matOuter, secOuter, [xOut - 0.03, yOutA, zOutA], [xOut, yInA + 0.02, zInA], [xOut, yInB + 0.02, zInB], [xOut - 0.03, yOutB, zOutB]);
-                                    symQuad(1, !1, [xIn, yInA, zInA], [xIn, yInB, zInB], [xOut, yInB + 0.02, zInB], [xOut, yInA + 0.02, zInA]);
-                                }
-                            };
-                            const symBox = (m, sec, x0, x1, y0, y1, zFront, zBack) => {
-                                symQuad(m, sec, [x0,y1,zFront], [x1,y1,zFront], [x1,y1,zBack], [x0,y1,zBack]);
-                                symQuad(m, sec, [x0,y0,zBack], [x1,y0,zBack], [x1,y0,zFront], [x0,y0,zFront]);
-                                symQuad(m, sec, [x1,y1,zFront], [x1,y0,zFront], [x1,y0,zBack], [x1,y1,zBack]);
-                                if (x0 > 0.001) symQuad(m, sec, [x0,y1,zBack], [x0,y0,zBack], [x0,y0,zFront], [x0,y1,zFront]);
-                                symQuad(m, sec, [x0,y1,zFront], [x0,y0,zFront], [x1,y0,zFront], [x1,y1,zFront]);
-                                symQuad(m, sec, [x1,y1,zBack], [x1,y0,zBack], [x0,y0,zBack], [x0,y1,zBack]);
-                            };
-                            buildFn({ tri, quad, symTri, symQuad, loft, wheelFender, symBox });
-                            const allPos = [], allNorm = [], allUv = [];
-                            const geom = new GeomCtor;
-                            let vertOffset = 0;
-                            for (let bIdx = 0; bIdx < buckets.length; bIdx++) {
-                                const b = buckets[bIdx];
-                                const count = b.pos.length / 3;
-                                if (count > 0) {
-                                    for (let k = 0; k < b.pos.length; k++) allPos.push(b.pos[k]);
-                                    for (let k = 0; k < b.norm.length; k++) allNorm.push(b.norm[k]);
-                                    for (let k = 0; k < b.uv.length; k++) allUv.push(b.uv[k]);
-                                    geom.addGroup(vertOffset, count, bIdx);
-                                    vertOffset += count;
+                    Pg.models.chassis.userData = Object.assign({}, Pg.models.chassis.userData, {
+                        exhausts: [
+                            { x: -0.16, y: -0.22, z: -1.85 },
+                            { x: 0.16, y: -0.22, z: -1.85 }
+                        ]
+                    });
+                    Pg.carModels.classic = Pg.models.chassis;
+
+                    const GeomCtor = Pg.models.chassis.geometry.constructor;
+                    const buildGlbCarModel = (gltf, cfg) => {
+                        gltf.scene.updateMatrixWorld(!0);
+                        const items = [];
+                        let minX = 1 / 0, maxX = -1 / 0, minY = 1 / 0, maxY = -1 / 0, minZ = 1 / 0, maxZ = -1 / 0;
+                        gltf.scene.traverse((m => {
+                            if (!m.isMesh || !m.geometry) return;
+                            const g = m.geometry.clone();
+                            g.applyMatrix4(m.matrixWorld);
+                            if (cfg.rotY) g.rotateY(cfg.rotY);
+                            const pos = g.attributes.position;
+                            if (!pos) return;
+                            for (let k = 0; k < pos.count; k++) {
+                                const x = pos.getX(k), y = pos.getY(k), z = pos.getZ(k);
+                                if (x < minX) minX = x; if (x > maxX) maxX = x;
+                                if (y < minY) minY = y; if (y > maxY) maxY = y;
+                                if (z < minZ) minZ = z; if (z > maxZ) maxZ = z;
+                            }
+                            items.push({ geom: g, mat: m.material });
+                        }));
+                        const scale = cfg.targetLength / Math.max(0.001, maxZ - minZ);
+                        const midX = 0.5 * (minX + maxX);
+                        const midZ = 0.5 * (minZ + maxZ);
+                        const baseY = minY;
+                        const normMat = (new ui).makeTranslation(0, -0.785, null != cfg.zOffset ? cfg.zOffset : -0.12)
+                            .multiply((new ui).makeScale(scale, scale, scale))
+                            .multiply((new ui).makeTranslation(-midX, -baseY, -midZ));
+                        const tireBoxes = [0, 1, 2, 3].map((() => ({ min: [1 / 0, 1 / 0, 1 / 0], max: [-1 / 0, -1 / 0, -1 / 0], count: 0 })));
+                        for (let i = 0; i < items.length; i++) {
+                            const it = items[i];
+                            it.geom.applyMatrix4(normMat);
+                            it.geom.userData = { sharedGeom: !0 };
+                            if (cfg.tireMat && it.mat && it.mat.name === cfg.tireMat) {
+                                const pos = it.geom.attributes.position;
+                                for (let k = 0; k < pos.count; k++) {
+                                    const x = pos.getX(k), y = pos.getY(k), z = pos.getZ(k);
+                                    const q = (x > 0 ? 0 : 1) + (z > 0 ? 0 : 2);
+                                    const tb = tireBoxes[q];
+                                    tb.count++;
+                                    if (x < tb.min[0]) tb.min[0] = x; if (x > tb.max[0]) tb.max[0] = x;
+                                    if (y < tb.min[1]) tb.min[1] = y; if (y > tb.max[1]) tb.max[1] = y;
+                                    if (z < tb.min[2]) tb.min[2] = z; if (z > tb.max[2]) tb.max[2] = z;
                                 }
                             }
-                            geom.setAttribute("position", new lr(new Float32Array(allPos), 3));
-                            geom.setAttribute("normal", new lr(new Float32Array(allNorm), 3));
-                            geom.setAttribute("uv", new lr(new Float32Array(allUv), 2));
-                            geom.computeBoundingBox();
-                            geom.computeBoundingSphere();
-                            const mesh = new Br(geom, mats);
-                            mesh.name = "Body";
-                            return mesh;
+                        }
+                        const defaultCenters = cfg.fixedCenters || [
+                            { cx: 0.68, cy: -0.49, cz: 0.95, r: 0.30 },
+                            { cx: -0.68, cy: -0.49, cz: 0.95, r: 0.30 },
+                            { cx: 0.68, cy: -0.49, cz: -1.32, r: 0.30 },
+                            { cx: -0.68, cy: -0.49, cz: -1.32, r: 0.30 }
+                        ];
+                        const centers = cfg.fixedCenters ? cfg.fixedCenters : tireBoxes.map(((tb, q) => {
+                            if (0 === tb.count) return defaultCenters[q];
+                            return {
+                                cx: 0.5 * (tb.min[0] + tb.max[0]),
+                                cy: 0.5 * (tb.min[1] + tb.max[1]),
+                                cz: 0.5 * (tb.min[2] + tb.max[2]),
+                                r: 0.5 * Math.max(tb.max[1] - tb.min[1], tb.max[2] - tb.min[2])
+                            };
+                        }));
+                        const bodyRoot = new Br(new GeomCtor, []);
+                        bodyRoot.name = "Body";
+                        bodyRoot.userData = { isCustomGlb: !0, modelId: cfg.id, exhausts: cfg.exhausts, sharedGeom: !0 };
+                        const wheelNames = ["CustomWheelFL", "CustomWheelFR", "CustomWheelBL", "CustomWheelBR"];
+                        const wheelPivots = [0, 1, 2, 3].map((q => {
+                            const wp = new Br(new GeomCtor, []);
+                            wp.name = wheelNames[q];
+                            wp.position.set(centers[q].cx, centers[q].cy, centers[q].cz);
+                            wp.rotation.order = "YXZ";
+                            wp.userData = {
+                                isCustomWheel: !0,
+                                wheelIndex: q,
+                                basePos: { x: centers[q].cx, y: centers[q].cy, z: centers[q].cz },
+                                radius: centers[q].r,
+                                sharedGeom: !0
+                            };
+                            bodyRoot.add(wp);
+                            return wp;
+                        }));
+                        const matCache = new Map;
+                        const prepMat = rawMat => {
+                            const key = rawMat.uuid || rawMat.name || "default";
+                            if (matCache.has(key)) return matCache.get(key);
+                            const mat = rawMat.clone();
+                            mat.side = M;
+                            let role = null;
+                            if (cfg.primaryMats.includes(mat.name)) role = "Primary";
+                            else if (cfg.secondaryMats.includes(mat.name)) role = "Secondary";
+                            else if (cfg.rimMats.includes(mat.name)) role = "Rim";
+                            else if (cfg.frameMats.includes(mat.name)) role = "Metal";
+                            else if (cfg.brakeMats.includes(mat.name)) role = "BrakeLight";
+                            mat.userData = Object.assign({}, rawMat.userData, {
+                                lamanteRole: role,
+                                preserveTexDetails: !!cfg.preserveTexDetails,
+                                origTransparent: !!mat.transparent,
+                                origOpacity: null != mat.opacity ? mat.opacity : 1
+                            });
+                            matCache.set(key, mat);
+                            return mat;
                         };
-
-                        // 1. KOENIGSEGG JESKO
-                        const jeskoMesh = createCarMesh((({ symQuad, symTri, loft, wheelFender, symBox }) => {
-                            const secs = [
-                                { z: 2.02, pts: [[0,-0.26],[0.12,-0.26],[0.26,-0.27],[0.34,-0.30],[0.34,-0.34],[0,-0.34]] },
-                                { z: 1.76, pts: [[0,-0.17],[0.12,-0.17],[0.28,-0.18],[0.36,-0.24],[0.36,-0.34],[0,-0.34]] },
-                                { z: 1.35, pts: [[0,-0.08],[0.11,-0.09],[0.27,-0.08],[0.35,-0.16],[0.35,-0.34],[0,-0.34]] },
-                                { z: 0.94, pts: [[0,0.03],[0.11,0.03],[0.32,0.02],[0.39,-0.10],[0.38,-0.34],[0,-0.34]] },
-                                { z: 0.55, pts: [[0,0.22],[0.18,0.21],[0.44,0.08],[0.82,0.06],[0.84,-0.33],[0,-0.34]] },
-                                { z: 0.05, pts: [[0,0.34],[0.22,0.32],[0.46,0.12],[0.85,0.08],[0.86,-0.33],[0,-0.34]] },
-                                { z: -0.45, pts: [[0,0.31],[0.20,0.29],[0.45,0.14],[0.85,0.10],[0.86,-0.33],[0,-0.34]] },
-                                { z: -1.08, pts: [[0,0.21],[0.15,0.20],[0.42,0.15],[0.84,0.12],[0.82,-0.33],[0,-0.34]] },
-                                { z: -1.52, pts: [[0,0.16],[0.13,0.16],[0.36,0.13],[0.46,-0.04],[0.46,-0.34],[0,-0.34]] },
-                                { z: -1.94, pts: [[0,0.11],[0.13,0.11],[0.38,0.09],[0.46,-0.08],[0.44,-0.32],[0,-0.32]] }
-                            ];
-                            loft(secs, ((s, j) => {
-                                if (j === 4) return [2, !1];
-                                if ((s === 3 || s === 4 || s === 5) && (j === 1 || j === 2)) return [5, !1];
-                                if (s === 1 && j === 1) return [1, !1];
-                                if (j === 0) return [0, !0];
-                                if ((s === 5 || s === 6) && j === 3) return [1, !1];
-                                return [0, !1];
-                            }));
-                            wheelFender(0.34, 0.85, 1.348, 0.40, 0.47, 0.03, 0, !1, 0, !0);
-                            wheelFender(0.45, 0.93, -1.527, 0.41, 0.49, 0.04, 0, !1, 0, !0);
-                            // Front bumper & wide Jesko carbon splitter + dive planes
-                            symBox(0, !1, 0.34, 0.84, -0.32, -0.14, 1.98, 1.75);
-                            symBox(4, !1, 0.44, 0.78, -0.13, -0.08, 1.97, 1.78);
-                            symBox(2, !1, 0, 0.89, -0.36, -0.32, 2.12, 1.74);
-                            symQuad(2, !0, [0.89,-0.32,2.08], [0.89,-0.15,1.88], [0.89,-0.15,1.76], [0.89,-0.32,1.76]);
-                            // Side carbon blades
-                            symBox(2, !1, 0.82, 0.91, -0.36, -0.31, 0.94, -1.10);
-                            // Jesko Dorsal Shark Fin
-                            symBox(0, !0, 0, 0.022, 0.18, 0.37, -0.35, -1.65);
-                            // Top-mounted Twin Swan-Neck Boomerang Rear Wing
-                            symBox(2, !1, 0.16, 0.20, 0.16, 0.47, -1.35, -1.58);
-                            symBox(2, !1, 0.16, 0.20, 0.43, 0.49, -1.48, -1.76);
-                            symQuad(0, !1, [0,0.43,-1.56], [0.46,0.44,-1.64], [0.46,0.41,-1.92], [0,0.40,-1.84]);
-                            symQuad(0, !0, [0.46,0.44,-1.64], [0.86,0.45,-1.76], [0.86,0.42,-2.02], [0.46,0.41,-1.92]);
-                            symQuad(2, !1, [0.86,0.50,-1.66], [0.86,0.26,-1.62], [0.86,0.24,-2.04], [0.86,0.48,-2.06]);
-                            // Rear Bumper, Center High Exhaust, BrakeLights & Diffuser
-                            symBox(0, !1, 0.45, 0.91, -0.28, 0.10, -1.86, -1.98);
-                            symBox(3, !1, 0.22, 0.86, 0.02, 0.07, -1.96, -2.00);
-                            symBox(2, !1, 0, 0.14, -0.12, -0.02, -1.92, -2.01);
-                            symBox(2, !1, 0, 0.86, -0.36, -0.28, -1.82, -2.03);
-                            symBox(2, !1, 0.24, 0.27, -0.36, -0.20, -1.85, -2.04);
-                            symBox(2, !1, 0.54, 0.57, -0.36, -0.20, -1.85, -2.04);
-                        }));
-
-                        // 2. FORMULA 1 (F1)
-                        const f1Mesh = createCarMesh((({ symQuad, loft, symBox }) => {
-                            const secs = [
-                                { z: 2.16, pts: [[0,-0.23],[0.06,-0.23],[0.10,-0.26],[0.10,-0.30],[0,-0.30]] },
-                                { z: 1.55, pts: [[0,-0.12],[0.09,-0.12],[0.17,-0.16],[0.17,-0.31],[0,-0.31]] },
-                                { z: 0.90, pts: [[0,0.03],[0.12,0.03],[0.22,-0.04],[0.22,-0.33],[0,-0.33]] },
-                                { z: 0.48, pts: [[0,0.07],[0.14,0.07],[0.26,0.02],[0.26,-0.34],[0,-0.34]] },
-                                { z: -0.18, pts: [[0,0.08],[0.16,0.08],[0.28,0.04],[0.28,-0.34],[0,-0.34]] },
-                                { z: -0.45, pts: [[0,0.44],[0.13,0.42],[0.26,0.12],[0.28,-0.34],[0,-0.34]] },
-                                { z: -1.15, pts: [[0,0.24],[0.08,0.23],[0.20,0.04],[0.22,-0.34],[0,-0.34]] },
-                                { z: -1.88, pts: [[0,0.04],[0.06,0.04],[0.12,-0.08],[0.12,-0.33],[0,-0.33]] }
-                            ];
-                            loft(secs, ((s, j) => {
-                                if (j === 3) return [2, !1];
-                                if ((s === 3 || s === 4) && j === 0) return [1, !1];
-                                if (j === 0) return [0, !0];
-                                return [0, !1];
-                            }));
-                            // Multi-element F1 Front Wing + Endplates
-                            symBox(2, !1, 0, 0.83, -0.35, -0.31, 2.12, 1.80);
-                            symBox(0, !1, 0.12, 0.81, -0.31, -0.26, 2.02, 1.76);
-                            symBox(0, !0, 0.14, 0.81, -0.26, -0.22, 1.92, 1.73);
-                            symBox(2, !1, 0.07, 0.10, -0.32, -0.20, 2.04, 1.86);
-                            symBox(0, !0, 0.81, 0.85, -0.35, -0.12, 2.14, 1.70);
-                            // Sculpted Undercut F1 Sidepods & Venturi Floor
-                            symBox(2, !1, 0, 0.76, -0.36, -0.32, 0.58, -1.12);
-                            symBox(1, !1, 0.26, 0.68, -0.16, 0.12, 0.54, 0.44);
-                            symBox(0, !1, 0.25, 0.72, -0.26, 0.13, 0.45, -0.45);
-                            symBox(0, !0, 0.26, 0.73, -0.06, 0.02, 0.46, -0.46);
-                            symQuad(0, !1, [0.25,0.13,-0.45], [0.72,0.13,-0.45], [0.42,-0.12,-1.10], [0.20,-0.02,-1.10]);
-                            // Driver Helmet + Visor inside cockpit
-                            symBox(0, !0, 0, 0.11, 0.08, 0.27, 0.14, -0.08);
-                            symBox(5, !1, 0, 0.115, 0.15, 0.23, 0.16, 0.02);
-                            // F1 Titanium Halo Safety Structure
-                            symBox(2, !1, 0, 0.03, 0.06, 0.26, 0.44, 0.36);
-                            symBox(2, !1, 0.03, 0.24, 0.23, 0.28, 0.42, 0.28);
-                            symBox(2, !1, 0.21, 0.26, 0.21, 0.27, 0.32, -0.22);
-                            // Overhead Airbox Intake Face & Tall Shark Fin
-                            symBox(1, !1, 0, 0.12, 0.26, 0.43, -0.16, -0.22);
-                            symBox(0, !0, 0, 0.022, 0.20, 0.44, -0.42, -1.62);
-                            // Open-Wheel Carbon Suspension Wishbones
-                            symBox(2, !1, 0.16, 0.56, -0.22, -0.18, 1.38, 1.31);
-                            symBox(2, !1, 0.20, 0.64, -0.22, -0.18, -1.49, -1.56);
-                            // High-Downforce DRS Rear Wing + FIA Rain BrakeLight
-                            symBox(2, !1, 0, 0.035, 0.04, 0.44, -1.68, -1.82);
-                            symBox(0, !1, 0, 0.55, 0.34, 0.39, -1.66, -1.94);
-                            symBox(0, !0, 0, 0.55, 0.41, 0.48, -1.74, -1.98);
-                            symBox(2, !1, 0.54, 0.58, 0.06, 0.50, -1.62, -2.00);
-                            symBox(3, !1, 0, 0.065, -0.26, -0.10, -1.92, -1.98);
-                        }));
-
-                        // 3. LAMBORGHINI HURACÁN
-                        const huracanMesh = createCarMesh((({ symQuad, loft, wheelFender, symBox }) => {
-                            const secs = [
-                                { z: 2.04, pts: [[0,-0.25],[0.16,-0.25],[0.32,-0.26],[0.35,-0.31],[0.35,-0.34],[0,-0.34]] },
-                                { z: 1.75, pts: [[0,-0.15],[0.15,-0.15],[0.33,-0.16],[0.36,-0.24],[0.36,-0.34],[0,-0.34]] },
-                                { z: 1.30, pts: [[0,-0.04],[0.15,-0.04],[0.32,-0.05],[0.35,-0.16],[0.35,-0.34],[0,-0.34]] },
-                                { z: 0.95, pts: [[0,0.05],[0.18,0.05],[0.38,0.03],[0.42,-0.10],[0.40,-0.34],[0,-0.34]] },
-                                { z: 0.45, pts: [[0,0.18],[0.24,0.18],[0.48,0.09],[0.85,0.07],[0.86,-0.33],[0,-0.34]] },
-                                { z: -0.05, pts: [[0,0.29],[0.28,0.28],[0.50,0.13],[0.87,0.10],[0.88,-0.33],[0,-0.34]] },
-                                { z: -0.55, pts: [[0,0.27],[0.26,0.27],[0.48,0.16],[0.88,0.13],[0.88,-0.33],[0,-0.34]] },
-                                { z: -1.10, pts: [[0,0.19],[0.22,0.20],[0.46,0.16],[0.87,0.14],[0.84,-0.33],[0,-0.34]] },
-                                { z: -1.55, pts: [[0,0.13],[0.20,0.15],[0.42,0.13],[0.47,-0.04],[0.47,-0.34],[0,-0.34]] },
-                                { z: -1.96, pts: [[0,0.09],[0.20,0.10],[0.42,0.09],[0.47,-0.08],[0.45,-0.32],[0,-0.32]] }
-                            ];
-                            loft(secs, ((s, j) => {
-                                if (j === 4) return [2, !1];
-                                if ((s === 3 || s === 4) && (j === 0 || j === 1)) return [5, !1];
-                                if ((s === 4 || s === 5) && j === 2) return [5, !1];
-                                if ((s === 6 || s === 7) && j === 0) return [1, !1];
-                                if ((s === 6 || s === 7) && j === 1) return [0, !0];
-                                if (s === 6 && j === 3) return [1, !1];
-                                return [0, !1];
-                            }));
-                            wheelFender(0.35, 0.86, 1.348, 0.40, 0.47, 0.02, 0, !1, 0, !1);
-                            wheelFender(0.46, 0.94, -1.527, 0.41, 0.49, 0.03, 0, !1, 0, !1);
-                            // Front bumper Lamborghini Y-Intakes, Splitter & Headlights
-                            symBox(0, !1, 0.35, 0.84, -0.32, -0.13, 1.98, 1.75);
-                            symBox(1, !1, 0.20, 0.78, -0.31, -0.17, 2.02, 1.92);
-                            symBox(0, !0, 0.32, 0.76, -0.25, -0.22, 2.04, 1.94);
-                            symBox(4, !1, 0.44, 0.80, -0.12, -0.07, 1.94, 1.76);
-                            symBox(2, !1, 0, 0.88, -0.36, -0.32, 2.09, 1.75);
-                            // Huracán Side Livery Stripe & Side Skirts
-                            symBox(0, !0, 0.85, 0.89, -0.26, -0.17, 0.90, -1.08);
-                            symBox(2, !1, 0.83, 0.92, -0.36, -0.31, 0.94, -1.12);
-                            // Huracán STO Roof Air Scoop & Shark Fin
-                            symBox(0, !0, 0, 0.13, 0.27, 0.36, -0.15, -0.75);
-                            symBox(1, !1, 0, 0.10, 0.28, 0.35, -0.13, -0.18);
-                            symBox(0, !0, 0, 0.022, 0.18, 0.37, -0.70, -1.72);
-                            // Huracán Performante/STO Rear Wing
-                            symBox(2, !1, 0.34, 0.38, 0.14, 0.39, -1.70, -1.86);
-                            symBox(0, !1, 0, 0.85, 0.37, 0.41, -1.68, -1.96);
-                            symBox(0, !0, 0.84, 0.88, 0.24, 0.45, -1.64, -2.00);
-                            // Rear Y-Taillight Bar, High Dual Hex Exhausts & 5-Fin Diffuser
-                            symBox(0, !1, 0.46, 0.92, -0.28, 0.10, -1.86, -1.98);
-                            symBox(1, !1, 0, 0.88, -0.24, 0.08, -1.95, -1.99);
-                            symBox(3, !1, 0.08, 0.86, 0.01, 0.07, -1.96, -2.01);
-                            symBox(2, !1, 0.22, 0.32, -0.14, -0.05, -1.94, -2.03);
-                            symBox(2, !1, 0, 0.88, -0.36, -0.28, -1.82, -2.02);
-                            symBox(2, !1, 0.20, 0.23, -0.36, -0.19, -1.84, -2.04);
-                            symBox(2, !1, 0.52, 0.55, -0.36, -0.19, -1.84, -2.04);
-                        }));
-
-                        // 4. BUGATTI CHIRON
-                        const chironMesh = createCarMesh((({ symQuad, loft, wheelFender, symBox }) => {
-                            const secs = [
-                                { z: 2.02, pts: [[0,-0.21],[0.20,-0.21],[0.34,-0.23],[0.36,-0.30],[0.36,-0.34],[0,-0.34]] },
-                                { z: 1.74, pts: [[0,-0.11],[0.20,-0.12],[0.35,-0.14],[0.37,-0.24],[0.37,-0.34],[0,-0.34]] },
-                                { z: 1.30, pts: [[0,-0.02],[0.19,-0.03],[0.34,-0.04],[0.36,-0.16],[0.36,-0.34],[0,-0.34]] },
-                                { z: 0.92, pts: [[0,0.06],[0.22,0.06],[0.40,0.04],[0.43,-0.08],[0.41,-0.34],[0,-0.34]] },
-                                { z: 0.42, pts: [[0,0.22],[0.26,0.21],[0.48,0.10],[0.86,0.08],[0.87,-0.33],[0,-0.34]] },
-                                { z: -0.08, pts: [[0,0.31],[0.28,0.30],[0.50,0.15],[0.88,0.12],[0.89,-0.33],[0,-0.34]] },
-                                { z: -0.58, pts: [[0,0.28],[0.25,0.27],[0.48,0.17],[0.89,0.14],[0.89,-0.33],[0,-0.34]] },
-                                { z: -1.10, pts: [[0,0.20],[0.22,0.21],[0.47,0.17],[0.88,0.15],[0.85,-0.33],[0,-0.34]] },
-                                { z: -1.55, pts: [[0,0.14],[0.20,0.15],[0.43,0.13],[0.48,-0.04],[0.48,-0.34],[0,-0.34]] },
-                                { z: -1.96, pts: [[0,0.08],[0.22,0.09],[0.44,0.08],[0.48,-0.08],[0.46,-0.32],[0,-0.32]] }
-                            ];
-                            loft(secs, ((s, j) => {
-                                if (j === 4) return [2, !1];
-                                if ((s === 3 || s === 4) && (j === 0 || j === 1)) return [5, !1];
-                                if ((s === 4 || s === 5) && j === 2) return [5, !1];
-                                if ((s === 6 || s === 7) && j === 0) return [2, !1];
-                                // Chiron Two-Tone: Front fenders/doors in Primary, Rear Haunches & V-hood center in Secondary
-                                if (s <= 2 && j === 0) return [0, !0];
-                                if (s >= 5 && j >= 1) return [0, !0];
-                                return [0, !1];
-                            }));
-                            wheelFender(0.35, 0.87, 1.348, 0.40, 0.48, 0.04, 0, !1, 0, !1);
-                            wheelFender(0.47, 0.95, -1.527, 0.41, 0.50, 0.04, 0, !0, 0, !0);
-                            // Front Bumper, Bugatti Horseshoe Grille & Quad 8-Eye LED Headlights
-                            symBox(0, !1, 0.35, 0.85, -0.32, -0.10, 1.98, 1.75);
-                            symBox(1, !1, 0, 0.17, -0.33, -0.07, 2.05, 1.95);
-                            symBox(0, !0, 0.17, 0.21, -0.33, -0.06, 2.06, 1.96);
-                            symBox(0, !0, 0, 0.21, -0.09, -0.05, 2.06, 1.96);
-                            symBox(1, !1, 0.25, 0.80, -0.31, -0.17, 2.01, 1.92);
-                            symBox(4, !1, 0.38, 0.78, -0.14, -0.08, 1.99, 1.84);
-                            symBox(2, !1, 0, 0.88, -0.36, -0.32, 2.08, 1.75);
-                            // Bugatti Signature 3D "C-Line" Side Arch & Side Skirts
-                            symBox(2, !1, 0.86, 0.91, 0.10, 0.26, 0.55, -0.58);
-                            symBox(2, !1, 0.87, 0.92, -0.32, 0.14, -0.50, -0.64);
-                            symBox(2, !1, 0.85, 0.92, -0.35, -0.28, 0.92, -1.10);
-                            // Chiron Central Dorsal Spine
-                            symBox(0, !0, 0, 0.022, 0.16, 0.35, -0.08, -1.65);
-                            // Deployable Active Airbrake Wing
-                            symBox(2, !1, 0.30, 0.35, 0.10, 0.29, -1.68, -1.84);
-                            symBox(0, !0, 0, 0.85, 0.26, 0.31, -1.66, -1.96);
-                            // Full-Width Single-Blade Bugatti Chiron LED Taillight Bar & Quad Exhaust Diffuser
-                            symBox(0, !0, 0.47, 0.93, -0.28, 0.10, -1.86, -1.98);
-                            symBox(1, !1, 0, 0.89, -0.25, 0.09, -1.94, -1.99);
-                            symBox(3, !1, 0, 0.86, 0.02, 0.065, -1.96, -2.01);
-                            symBox(2, !1, 0.06, 0.24, -0.33, -0.22, -1.94, -2.03);
-                            symBox(2, !1, 0, 0.89, -0.36, -0.28, -1.82, -2.02);
-                        }));
-
-                        Pg.carModels = {
-                            classic: baseChassis,
-                            jesko: jeskoMesh,
-                            f1: f1Mesh,
-                            huracan: huracanMesh,
-                            chiron: chironMesh
+                        const rFactor = cfg.wheelRadiusFactor || 1.08;
+                        const minAbsX = cfg.wheelMinAbsX || 0;
+                        const bucketGroups = [new Map, new Map, new Map, new Map, new Map];
+                        const addChunk = (bIdx, mat, geom, indices) => {
+                            let list = bucketGroups[bIdx].get(mat);
+                            if (!list) {
+                                list = [];
+                                bucketGroups[bIdx].set(mat, list);
+                            }
+                            list.push({ geom: geom, indices: indices });
                         };
-                    }
+                        for (let i = 0; i < items.length; i++) {
+                            const it = items[i];
+                            const mat = prepMat(it.mat);
+                            const isWheelMat = cfg.wheelMats.includes(mat.name);
+                            if (!isWheelMat || !it.geom.index) {
+                                addChunk(4, mat, it.geom, null);
+                            } else {
+                                const pos = it.geom.attributes.position;
+                                const idxArr = it.geom.index.array;
+                                const buckets = [[], [], [], [], []];
+                                for (let k = 0; k < idxArr.length; k += 3) {
+                                    const i0 = idxArr[k], i1 = idxArr[k + 1], i2 = idxArr[k + 2];
+                                    const mx = (pos.getX(i0) + pos.getX(i1) + pos.getX(i2)) / 3;
+                                    const my = (pos.getY(i0) + pos.getY(i1) + pos.getY(i2)) / 3;
+                                    const mz = (pos.getZ(i0) + pos.getZ(i1) + pos.getZ(i2)) / 3;
+                                    const q = (mx > 0 ? 0 : 1) + (mz > 0 ? 0 : 2);
+                                    const c = centers[q];
+                                    const cutCy = null != c.cutCy ? c.cutCy : c.cy;
+                                    const cutCz = null != c.cutCz ? c.cutCz : c.cz;
+                                    if (Math.abs(mx) >= minAbsX && Math.hypot(my - cutCy, mz - cutCz) <= c.r * rFactor) {
+                                        buckets[q].push(i0, i1, i2);
+                                    } else {
+                                        buckets[4].push(i0, i1, i2);
+                                    }
+                                }
+                                for (let b = 0; b < 5; b++) {
+                                    if (buckets[b].length > 0) {
+                                        addChunk(b, mat, it.geom, buckets[b]);
+                                    }
+                                }
+                            }
+                        }
+                        const AttrCtor = Pg.models.chassis.geometry.attributes.position.constructor;
+                        const mergeBucketChunks = (chunks, offsetCenter) => {
+                            let totalVerts = 0;
+                            let totalIndices = 0;
+                            let hasNorm = !1;
+                            let hasUv = !1;
+                            const prepared = [];
+                            for (let c = 0; c < chunks.length; c++) {
+                                const ch = chunks[c];
+                                const g = ch.geom;
+                                const pos = g.attributes.position;
+                                if (!pos) continue;
+                                if (g.attributes.normal) hasNorm = !0;
+                                if (g.attributes.uv) hasUv = !0;
+                                const rawIdx = ch.indices || (g.index ? g.index.array : null);
+                                if (!rawIdx) {
+                                    const vCount = pos.count;
+                                    prepared.push({ g: g, remap: null, usedCount: vCount, localIndices: null });
+                                    totalVerts += vCount;
+                                    totalIndices += vCount;
+                                } else {
+                                    const remap = new Int32Array(pos.count).fill(-1);
+                                    const localIndices = new Uint32Array(rawIdx.length);
+                                    let usedCount = 0;
+                                    for (let k = 0; k < rawIdx.length; k++) {
+                                        const oldV = rawIdx[k];
+                                        let newV = remap[oldV];
+                                        if (-1 === newV) {
+                                            newV = usedCount++;
+                                            remap[oldV] = newV;
+                                        }
+                                        localIndices[k] = newV;
+                                    }
+                                    prepared.push({ g: g, remap: remap, usedCount: usedCount, localIndices: localIndices });
+                                    totalVerts += usedCount;
+                                    totalIndices += rawIdx.length;
+                                }
+                            }
+                            if (0 === totalVerts || 0 === totalIndices) return null;
+                            const mergedPos = new Float32Array(3 * totalVerts);
+                            const mergedNorm = hasNorm ? new Float32Array(3 * totalVerts) : null;
+                            const mergedUv = hasUv ? new Float32Array(2 * totalVerts) : null;
+                            const mergedIdx = new Uint32Array(totalIndices);
+                            const ox = offsetCenter ? offsetCenter.cx : 0;
+                            const oy = offsetCenter ? offsetCenter.cy : 0;
+                            const oz = offsetCenter ? offsetCenter.cz : 0;
+                            let vOffset = 0;
+                            let iOffset = 0;
+                            for (let c = 0; c < prepared.length; c++) {
+                                const pr = prepared[c];
+                                const g = pr.g;
+                                const pos = g.attributes.position;
+                                const norm = g.attributes.normal;
+                                const uv = g.attributes.uv;
+                                if (!pr.remap) {
+                                    const cnt = pr.usedCount;
+                                    for (let v = 0; v < cnt; v++) {
+                                        const dst = vOffset + v;
+                                        mergedPos[3 * dst] = pos.getX(v) - ox;
+                                        mergedPos[3 * dst + 1] = pos.getY(v) - oy;
+                                        mergedPos[3 * dst + 2] = pos.getZ(v) - oz;
+                                        if (mergedNorm) {
+                                            mergedNorm[3 * dst] = norm ? norm.getX(v) : 0;
+                                            mergedNorm[3 * dst + 1] = norm ? norm.getY(v) : 1;
+                                            mergedNorm[3 * dst + 2] = norm ? norm.getZ(v) : 0;
+                                        }
+                                        if (mergedUv && uv) {
+                                            mergedUv[2 * dst] = uv.getX(v);
+                                            mergedUv[2 * dst + 1] = uv.getY(v);
+                                        }
+                                        mergedIdx[iOffset + v] = dst;
+                                    }
+                                    vOffset += cnt;
+                                    iOffset += cnt;
+                                } else {
+                                    const remap = pr.remap;
+                                    for (let oldV = 0; oldV < remap.length; oldV++) {
+                                        const newV = remap[oldV];
+                                        if (-1 === newV) continue;
+                                        const dst = vOffset + newV;
+                                        mergedPos[3 * dst] = pos.getX(oldV) - ox;
+                                        mergedPos[3 * dst + 1] = pos.getY(oldV) - oy;
+                                        mergedPos[3 * dst + 2] = pos.getZ(oldV) - oz;
+                                        if (mergedNorm) {
+                                            mergedNorm[3 * dst] = norm ? norm.getX(oldV) : 0;
+                                            mergedNorm[3 * dst + 1] = norm ? norm.getY(oldV) : 1;
+                                            mergedNorm[3 * dst + 2] = norm ? norm.getZ(oldV) : 0;
+                                        }
+                                        if (mergedUv && uv) {
+                                            mergedUv[2 * dst] = uv.getX(oldV);
+                                            mergedUv[2 * dst + 1] = uv.getY(oldV);
+                                        }
+                                    }
+                                    const locIdx = pr.localIndices;
+                                    for (let k = 0; k < locIdx.length; k++) {
+                                        mergedIdx[iOffset + k] = vOffset + locIdx[k];
+                                    }
+                                    vOffset += pr.usedCount;
+                                    iOffset += locIdx.length;
+                                }
+                            }
+                            const outGeom = new GeomCtor;
+                            outGeom.userData = { sharedGeom: !0 };
+                            outGeom.setAttribute("position", new AttrCtor(mergedPos, 3));
+                            if (mergedNorm) outGeom.setAttribute("normal", new AttrCtor(mergedNorm, 3));
+                            if (mergedUv) outGeom.setAttribute("uv", new AttrCtor(mergedUv, 2));
+                            outGeom.setIndex(new dr(mergedIdx, 1));
+                            outGeom.computeBoundingSphere();
+                            return outGeom;
+                        };
+                        for (let b = 0; b < 5; b++) {
+                            const targetParent = b < 4 ? wheelPivots[b] : bodyRoot;
+                            const offsetCenter = b < 4 ? centers[b] : null;
+                            bucketGroups[b].forEach(((chunks, mat) => {
+                                const mergedGeom = mergeBucketChunks(chunks, offsetCenter);
+                                if (mergedGeom) {
+                                    targetParent.add(new Br(mergedGeom, mat));
+                                }
+                            }));
+                        }
+                        return bodyRoot;
+                    };
+
+                    const customConfigs = [
+                        {
+                            id: "jesko",
+                            url: "lamante/2019__koenigsegg_jesko.glb",
+                            rotY: 0,
+                            targetLength: 3.82,
+                            zOffset: -0.10,
+                            tireMat: "EXT_WHEEL",
+                            wheelMats: ["EXT_WHEEL", "rim1", "rim_gold", "rim_chrome", "material_47", "EXT_Disc"],
+                            primaryMats: ["body1", "Coloured"],
+                            secondaryMats: ["body3", "body4", "body5", "paint1Mtlgreen"],
+                            rimMats: ["material_47", "rim1", "rim_chrome", "rim_gold"],
+                            frameMats: ["Carbon1", "Carbon1M"],
+                            brakeMats: ["GlassRedMtl"],
+                            exhausts: [
+                                { x: -0.09, y: -0.35, z: -2.01 },
+                                { x: 0.09, y: -0.35, z: -2.01 }
+                            ]
+                        },
+                        {
+                            id: "f1",
+                            url: "lamante/f1.glb",
+                            rotY: 0,
+                            targetLength: 4.15,
+                            zOffset: -0.12,
+                            tireMat: "sidewall.007",
+                            wheelMats: ["sidewall.007", "redbull_wheel_hub.007", "discs.007"],
+                            primaryMats: ["redbull_paint.007", "redbull_carbon2.007"],
+                            secondaryMats: ["redbull_color.005", "redbull_carbon3.007"],
+                            rimMats: ["redbull_wheel_hub.007"],
+                            frameMats: ["redbull_carbon1.007"],
+                            brakeMats: ["rear_light_2.007"],
+                            exhausts: [
+                                { x: -0.06, y: -0.36, z: -2.18 },
+                                { x: 0.06, y: -0.36, z: -2.18 }
+                            ]
+                        },
+                        {
+                            id: "huracan",
+                            url: "lamante/lamborghini_huracan.glb",
+                            rotY: Math.PI,
+                            targetLength: 3.80,
+                            zOffset: -0.12,
+                            tireMat: "Tire1Mtl",
+                            wheelMats: ["Tire1Mtl", "Disc1Mtl", "Wipers1Mtl", "Details1Mtl"],
+                            primaryMats: ["Paint1Mtl"],
+                            secondaryMats: ["Brake2Mtl", "Meshpart5Mtl"],
+                            rimMats: ["Wipers1Mtl"],
+                            frameMats: ["Mirrorreflections1Mtl"],
+                            brakeMats: ["Rright1Mtl"],
+                            exhausts: [
+                                { x: -0.46, y: -0.49, z: -1.97 },
+                                { x: 0.46, y: -0.49, z: -1.97 }
+                            ]
+                        },
+                        {
+                            id: "chiron",
+                            url: "lamante/buggati_chiron.glb",
+                            rotY: -Math.PI / 2,
+                            targetLength: 3.80,
+                            zOffset: -0.12,
+                            tireMat: "Tire",
+                            wheelMats: ["Tire", "Rims", "Brake_rotor"],
+                            primaryMats: ["Body", "Darker_Parts"],
+                            secondaryMats: ["Caliper", "Spoiler-base-1", "Steel"],
+                            rimMats: ["Rims"],
+                            frameMats: ["Carbon", "Silver"],
+                            brakeMats: ["Brake-lights", "Tail-light-LIGHT"],
+                            exhausts: [
+                                { x: -0.14, y: -0.50, z: -1.98 },
+                                { x: 0.14, y: -0.50, z: -1.98 }
+                            ]
+                        },
+                        {
+                            id: "ferrari296",
+                            url: "lamante/2022_ferrari_296_gtb.glb",
+                            rotY: 0,
+                            targetLength: 3.82,
+                            zOffset: -0.12,
+                            tireMat: "Ferrari_296GTB_2022_Wheel1A_3D_3DWheel1A_Material1",
+                            wheelMats: ["Ferrari_296GTB_2022_Wheel1A_3D_3DWheel1A_Material1"],
+                            primaryMats: ["Ferrari_296GTB_2022Paint_Material", "Ferrari_296GTB_2022Coloured_Material"],
+                            secondaryMats: ["Ferrari_296GTB_2022_CallipersCalliperA_Zone_Material4"],
+                            rimMats: ["Ferrari_296GTB_2022_Wheel1A_3D_3DWheel1A_Material1"],
+                            frameMats: ["Ferrari_296GTB_2022Carbon2_Material", "Ferrari_296GTB_2022Base_Material"],
+                            brakeMats: [],
+                            exhausts: [
+                                { x: -0.07, y: -0.45, z: -1.98 },
+                                { x: 0.07, y: -0.45, z: -1.98 }
+                            ]
+                        },
+                        {
+                            id: "funny",
+                            url: "lamante/funny_car_king_lightning_mcqueen_knockoff_toy.glb",
+                            rotY: Math.PI / 2,
+                            targetLength: 3.80,
+                            zOffset: -0.12,
+                            tireMat: null,
+                            fixedCenters: [
+                                { cx: 0.8590, cy: -0.4324, cz: 0.9609, r: 0.3665, cutCy: -0.433, cutCz: 0.960 },
+                                { cx: -0.8583, cy: -0.4325, cz: 0.9609, r: 0.3665, cutCy: -0.431, cutCz: 0.959 },
+                                { cx: 0.8535, cy: -0.4324, cz: -1.1339, r: 0.3665, cutCy: -0.440, cutCz: -1.135 },
+                                { cx: -0.8534, cy: -0.4323, cz: -1.1339, r: 0.3665, cutCy: -0.440, cutCz: -1.135 }
+                            ],
+                            wheelRadiusFactor: 1.0,
+                            wheelMinAbsX: 0.625,
+                            wheelMats: ["Material.001"],
+                            primaryMats: ["Material.001"],
+                            preserveTexDetails: !0,
+                            secondaryMats: [],
+                            rimMats: [],
+                            frameMats: [],
+                            brakeMats: [],
+                            exhausts: [
+                                { x: -0.32, y: -0.56, z: -1.96 },
+                                { x: 0.32, y: -0.56, z: -1.96 }
+                            ]
+                        }
+                    ];
+                    customConfigs.forEach((cfg => {
+                        e.addResource();
+                        (new fd).load(cfg.url, (gltf => {
+                            try {
+                                Pg.carModels[cfg.id] = buildGlbCarModel(gltf, cfg);
+                            } catch (err) {
+                                console.error("Error building GLB model " + cfg.id, err);
+                                Pg.carModels[cfg.id] = Pg.models.chassis;
+                            }
+                            e.loadedResource();
+                        }), void 0, (err => {
+                            console.error("Error loading GLB " + cfg.url, err);
+                            Pg.carModels[cfg.id] = Pg.models.chassis;
+                            e.loadedResource();
+                        }));
+                    }));
+
                     e.loadedResource()
                 }
                 )),
@@ -33998,8 +34622,10 @@
         zM = function() {
             var e, t;
             if (WM(this, UM, "f")instanceof Kr) {
-                const e = window.innerWidth / window.innerHeight;
-                WM(this, LM, "f").width == window.innerWidth && WM(this, LM, "f").height == window.innerHeight && WM(this, UM, "f").aspect == e || (WM(this, NM, "f").setSize(window.innerWidth, window.innerHeight),
+                const rawAspect = window.innerWidth / window.innerHeight;
+                const is43 = "true" === localStorage.getItem("lamante_screen_ratio_4_3");
+                const e = is43 ? rawAspect * 0.72 : rawAspect;
+                WM(this, LM, "f").width == window.innerWidth && WM(this, LM, "f").height == window.innerHeight && Math.abs(WM(this, UM, "f").aspect - e) < 1e-4 || (WM(this, NM, "f").setSize(window.innerWidth, window.innerHeight),
                 WM(this, UM, "f").aspect = e,
                 WM(this, UM, "f").updateProjectionMatrix())
             }
@@ -35943,6 +36569,7 @@
             M.appendChild(T),
             GC(this, _C, "f").appendChild(M),
             GC(this, IC, "f").push(M);
+            document.body.classList.toggle("lamante-rainbow-highlight", "true" === localStorage.getItem("lamante_rainbow_highlight"));
             const LS = document.createElement("button");
             LS.className = "hidden",
             LS.dataset.lamanteSettings = "true",
@@ -35963,8 +36590,24 @@
                 menuEl.appendChild(containerEl);
                 const initialVal = "false" === localStorage.getItem("lamante_rainbow_skin") ? "false" : "true";
                 let pendingVal = initialVal;
+                const initialRainbowHighlight = "true" === localStorage.getItem("lamante_rainbow_highlight") ? "true" : "false";
+                let pendingRainbowHighlight = initialRainbowHighlight;
+                const initialBackfire = "false" === localStorage.getItem("lamante_back_fire") ? "false" : "true";
+                let pendingBackfire = initialBackfire;
+                const initialScreen43 = "true" === localStorage.getItem("lamante_screen_ratio_4_3") ? "true" : "false";
+                let pendingScreen43 = initialScreen43;
+                const initialDriftMode = "true" === localStorage.getItem("lamante_drift_mode") ? "true" : "false";
+                let pendingDriftMode = initialDriftMode;
+                const rawTorque = parseFloat(localStorage.getItem("lamante_car_torque") || "2.5");
+                const initialCarTorque = Number.isFinite(rawTorque) ? Math.min(6, Math.max(1, rawTorque)) : 2.5;
+                let pendingCarTorque = initialCarTorque;
+                const initialReverseDrift = "true" === localStorage.getItem("lamante_reverse_drift") ? "true" : "false";
+                let pendingReverseDrift = initialReverseDrift;
+                const initialBackSmoke = "false" === localStorage.getItem("lamante_back_smoke") ? "false" : "true";
+                let pendingBackSmoke = initialBackSmoke;
                 const initialCarModel = Pg.getSelectedCarModelId ? Pg.getSelectedCarModelId() : "classic";
                 let pendingCarModel = initialCarModel;
+
                 const settingRow = document.createElement("div");
                 settingRow.className = "setting";
                 const labelEl = document.createElement("p");
@@ -35995,6 +36638,214 @@
                     optBtns.push(ob);
                 }));
                 containerEl.appendChild(settingRow);
+
+                const rhRow = document.createElement("div");
+                rhRow.className = "setting";
+                const rhLabelEl = document.createElement("p");
+                rhLabelEl.textContent = "Rainbow highlight";
+                rhRow.appendChild(rhLabelEl);
+                const rhBtnWrap = document.createElement("div");
+                rhBtnWrap.className = "button-wrapper";
+                rhRow.appendChild(rhBtnWrap);
+                const rhOptBtns = [];
+                const updateRainbowHighlightSelection = val => {
+                    pendingRainbowHighlight = val;
+                    localStorage.setItem("lamante_rainbow_highlight", val);
+                    document.body.classList.toggle("lamante-rainbow-highlight", "true" === val);
+                    rhOptBtns.forEach((b => {
+                        b.className = b.dataset.val === val ? "button selected" : "button";
+                    }));
+                };
+                [{ title: t.get("Off"), value: "false" }, { title: t.get("On"), value: "true" }].forEach(( ({ title: optTitle, value: optVal }) => {
+                    const ob = document.createElement("button");
+                    ob.dataset.val = optVal;
+                    ob.className = optVal === pendingRainbowHighlight ? "button selected" : "button";
+                    ob.textContent = optTitle;
+                    ob.addEventListener("click", ( () => {
+                        n.playUIClick(),
+                        updateRainbowHighlightSelection(optVal);
+                    }));
+                    rhBtnWrap.appendChild(ob);
+                    rhOptBtns.push(ob);
+                }));
+                containerEl.appendChild(rhRow);
+
+                const bfRow = document.createElement("div");
+                bfRow.className = "setting";
+                const bfLabelEl = document.createElement("p");
+                bfLabelEl.textContent = "Back fire";
+                bfRow.appendChild(bfLabelEl);
+                const bfBtnWrap = document.createElement("div");
+                bfBtnWrap.className = "button-wrapper";
+                bfRow.appendChild(bfBtnWrap);
+                const bfOptBtns = [];
+                const updateBackfireSelection = val => {
+                    pendingBackfire = val;
+                    localStorage.setItem("lamante_back_fire", val);
+                    bfOptBtns.forEach((b => {
+                        b.className = b.dataset.val === val ? "button selected" : "button";
+                    }));
+                };
+                [{ title: t.get("Off"), value: "false" }, { title: t.get("On"), value: "true" }].forEach(( ({ title: optTitle, value: optVal }) => {
+                    const ob = document.createElement("button");
+                    ob.dataset.val = optVal;
+                    ob.className = optVal === pendingBackfire ? "button selected" : "button";
+                    ob.textContent = optTitle;
+                    ob.addEventListener("click", ( () => {
+                        n.playUIClick(),
+                        updateBackfireSelection(optVal);
+                    }));
+                    bfBtnWrap.appendChild(ob);
+                    bfOptBtns.push(ob);
+                }));
+                containerEl.appendChild(bfRow);
+
+                const srRow = document.createElement("div");
+                srRow.className = "setting";
+                const srLabelEl = document.createElement("p");
+                srLabelEl.textContent = "Screen ratio 4:3";
+                srRow.appendChild(srLabelEl);
+                const srBtnWrap = document.createElement("div");
+                srBtnWrap.className = "button-wrapper";
+                srRow.appendChild(srBtnWrap);
+                const srOptBtns = [];
+                const updateScreen43Selection = val => {
+                    pendingScreen43 = val;
+                    localStorage.setItem("lamante_screen_ratio_4_3", val);
+                    srOptBtns.forEach((b => {
+                        b.className = b.dataset.val === val ? "button selected" : "button";
+                    }));
+                };
+                [{ title: t.get("Off"), value: "false" }, { title: t.get("On"), value: "true" }].forEach(( ({ title: optTitle, value: optVal }) => {
+                    const ob = document.createElement("button");
+                    ob.dataset.val = optVal;
+                    ob.className = optVal === pendingScreen43 ? "button selected" : "button";
+                    ob.textContent = optTitle;
+                    ob.addEventListener("click", ( () => {
+                        n.playUIClick(),
+                        updateScreen43Selection(optVal);
+                    }));
+                    srBtnWrap.appendChild(ob);
+                    srOptBtns.push(ob);
+                }));
+                containerEl.appendChild(srRow);
+
+                const dmRow = document.createElement("div");
+                dmRow.className = "setting";
+                const dmLabelEl = document.createElement("p");
+                dmLabelEl.textContent = "Drift mode";
+                dmRow.appendChild(dmLabelEl);
+                const dmBtnWrap = document.createElement("div");
+                dmBtnWrap.className = "button-wrapper";
+                dmRow.appendChild(dmBtnWrap);
+                const dmOptBtns = [];
+
+                const tqRow = document.createElement("div");
+                tqRow.className = "setting";
+                const rdRow = document.createElement("div");
+                rdRow.className = "setting";
+                const bsRow = document.createElement("div");
+                bsRow.className = "setting";
+                const syncDriftSubRows = val => {
+                    const disp = "true" === val ? "" : "none";
+                    tqRow.style.display = disp;
+                    rdRow.style.display = disp;
+                    bsRow.style.display = disp;
+                };
+                syncDriftSubRows(pendingDriftMode);
+
+                const updateDriftModeSelection = val => {
+                    pendingDriftMode = val;
+                    localStorage.setItem("lamante_drift_mode", val);
+                    dmOptBtns.forEach((b => {
+                        b.className = b.dataset.val === val ? "button selected" : "button";
+                    }));
+                    syncDriftSubRows(val);
+                };
+                [{ title: t.get("Off"), value: "false" }, { title: t.get("On"), value: "true" }].forEach(( ({ title: optTitle, value: optVal }) => {
+                    const ob = document.createElement("button");
+                    ob.dataset.val = optVal;
+                    ob.className = optVal === pendingDriftMode ? "button selected" : "button";
+                    ob.textContent = optTitle;
+                    ob.addEventListener("click", ( () => {
+                        n.playUIClick(),
+                        updateDriftModeSelection(optVal);
+                    }));
+                    dmBtnWrap.appendChild(ob);
+                    dmOptBtns.push(ob);
+                }));
+                containerEl.appendChild(dmRow);
+
+                const tqLabelEl = document.createElement("p");
+                tqLabelEl.textContent = "Car torque";
+                tqRow.appendChild(tqLabelEl);
+                const tqInput = document.createElement("input");
+                tqInput.type = "range";
+                tqInput.min = "20";
+                tqInput.max = "120";
+                tqInput.value = Math.round(20 * pendingCarTorque).toString();
+                tqInput.addEventListener("input", ( () => {
+                    pendingCarTorque = parseFloat(tqInput.value) / 20;
+                    localStorage.setItem("lamante_car_torque", pendingCarTorque.toString());
+                }));
+                tqRow.appendChild(tqInput);
+                containerEl.appendChild(tqRow);
+
+                const rdLabelEl = document.createElement("p");
+                rdLabelEl.textContent = "Reverse drift";
+                rdRow.appendChild(rdLabelEl);
+                const rdBtnWrap = document.createElement("div");
+                rdBtnWrap.className = "button-wrapper";
+                rdRow.appendChild(rdBtnWrap);
+                const rdOptBtns = [];
+                const updateReverseDriftSelection = val => {
+                    pendingReverseDrift = val;
+                    localStorage.setItem("lamante_reverse_drift", val);
+                    rdOptBtns.forEach((b => {
+                        b.className = b.dataset.val === val ? "button selected" : "button";
+                    }));
+                };
+                [{ title: t.get("Off"), value: "false" }, { title: t.get("On"), value: "true" }].forEach(( ({ title: optTitle, value: optVal }) => {
+                    const ob = document.createElement("button");
+                    ob.dataset.val = optVal;
+                    ob.className = optVal === pendingReverseDrift ? "button selected" : "button";
+                    ob.textContent = optTitle;
+                    ob.addEventListener("click", ( () => {
+                        n.playUIClick(),
+                        updateReverseDriftSelection(optVal);
+                    }));
+                    rdBtnWrap.appendChild(ob);
+                    rdOptBtns.push(ob);
+                }));
+                containerEl.appendChild(rdRow);
+
+                const bsLabelEl = document.createElement("p");
+                bsLabelEl.textContent = "Back smoke";
+                bsRow.appendChild(bsLabelEl);
+                const bsBtnWrap = document.createElement("div");
+                bsBtnWrap.className = "button-wrapper";
+                bsRow.appendChild(bsBtnWrap);
+                const bsOptBtns = [];
+                const updateBackSmokeSelection = val => {
+                    pendingBackSmoke = val;
+                    localStorage.setItem("lamante_back_smoke", val);
+                    bsOptBtns.forEach((b => {
+                        b.className = b.dataset.val === val ? "button selected" : "button";
+                    }));
+                };
+                [{ title: t.get("Off"), value: "false" }, { title: t.get("On"), value: "true" }].forEach(( ({ title: optTitle, value: optVal }) => {
+                    const ob = document.createElement("button");
+                    ob.dataset.val = optVal;
+                    ob.className = optVal === pendingBackSmoke ? "button selected" : "button";
+                    ob.textContent = optTitle;
+                    ob.addEventListener("click", ( () => {
+                        n.playUIClick(),
+                        updateBackSmokeSelection(optVal);
+                    }));
+                    bsBtnWrap.appendChild(ob);
+                    bsOptBtns.push(ob);
+                }));
+                containerEl.appendChild(bsRow);
 
                 const carModelChooser = document.createElement("div");
                 carModelChooser.className = "car-model-chooser";
@@ -36168,13 +37019,24 @@
                     VC(this, CC, null, "f"),
                     GC(this, yC, "m", e).call(this, t, n, i, r, a, o, s, l, c, h, d, u, p, f, m, g, v);
                 };
+                const restoreInitialSettings = () => {
+                    localStorage.setItem("lamante_rainbow_skin", initialVal);
+                    localStorage.setItem("lamante_rainbow_highlight", initialRainbowHighlight);
+                    document.body.classList.toggle("lamante-rainbow-highlight", "true" === initialRainbowHighlight);
+                    localStorage.setItem("lamante_back_fire", initialBackfire);
+                    localStorage.setItem("lamante_screen_ratio_4_3", initialScreen43);
+                    localStorage.setItem("lamante_drift_mode", initialDriftMode);
+                    localStorage.setItem("lamante_car_torque", initialCarTorque.toString());
+                    localStorage.setItem("lamante_reverse_drift", initialReverseDrift);
+                    localStorage.setItem("lamante_back_smoke", initialBackSmoke);
+                };
                 const cancelBtn = document.createElement("button");
                 cancelBtn.className = "button cancel";
                 cancelBtn.innerHTML = '<img class="button-icon" src="images/cancel.svg"> ';
                 cancelBtn.append(document.createTextNode(t.get("Cancel")));
                 cancelBtn.addEventListener("click", ( () => {
                     n.playUIClick(),
-                    localStorage.setItem("lamante_rainbow_skin", initialVal),
+                    restoreInitialSettings(),
                     localStorage.setItem("lamante_car_model", pendingCarModel),
                     closeLamanteMenu();
                 }));
@@ -36186,6 +37048,15 @@
                 resetBtn.addEventListener("click", ( () => {
                     n.playUIClick(),
                     updateSelection("false"),
+                    updateRainbowHighlightSelection("false"),
+                    updateBackfireSelection("false"),
+                    updateScreen43Selection("false"),
+                    updateDriftModeSelection("false"),
+                    pendingCarTorque = 2.5,
+                    tqInput.value = "50",
+                    localStorage.setItem("lamante_car_torque", "2.5"),
+                    updateReverseDriftSelection("false"),
+                    updateBackSmokeSelection("false"),
                     pendingCarModel = "classic",
                     localStorage.setItem("lamante_car_model", "classic"),
                     chosenCarSpan.textContent = getModelObj("classic").name;
@@ -36198,6 +37069,14 @@
                 applyBtn.addEventListener("click", ( () => {
                     n.playUIClick(),
                     localStorage.setItem("lamante_rainbow_skin", pendingVal),
+                    localStorage.setItem("lamante_rainbow_highlight", pendingRainbowHighlight),
+                    document.body.classList.toggle("lamante-rainbow-highlight", "true" === pendingRainbowHighlight),
+                    localStorage.setItem("lamante_back_fire", pendingBackfire),
+                    localStorage.setItem("lamante_screen_ratio_4_3", pendingScreen43),
+                    localStorage.setItem("lamante_drift_mode", pendingDriftMode),
+                    localStorage.setItem("lamante_car_torque", pendingCarTorque.toString()),
+                    localStorage.setItem("lamante_reverse_drift", pendingReverseDrift),
+                    localStorage.setItem("lamante_back_smoke", pendingBackSmoke),
                     localStorage.setItem("lamante_car_model", pendingCarModel),
                     closeLamanteMenu();
                 }));
@@ -36219,7 +37098,7 @@
                         }
                         return;
                     }
-                    "Escape" == ev.code && (localStorage.setItem("lamante_rainbow_skin", initialVal),
+                    "Escape" == ev.code && (restoreInitialSettings(),
                     closeLamanteMenu(),
                     ev.preventDefault());
                 };
@@ -38753,7 +39632,12 @@
                         z: e.quaternion.z,
                         w: e.quaternion.w
                     },
-                    carRecording: null == r ? void 0 : r.serialize()
+                    carRecording: null == r ? void 0 : r.serialize(),
+                    lamanteDrift: null == r ? {
+                        driftMode: "true" === localStorage.getItem("lamante_drift_mode"),
+                        carTorque: parseFloat(localStorage.getItem("lamante_car_torque") || "2.5"),
+                        reverseDrift: "true" === localStorage.getItem("lamante_reverse_drift")
+                    } : null
                 });
                 const h = .11898833513259888
                   , d = [new Un(.627909,.15101166486740114,1.3478).applyQuaternion(e.quaternion).add(e.position), new Un(-.627909,.15101166486740114,1.3478).applyQuaternion(e.quaternion).add(e.position), new Un(.720832,.15101166486740114,-1.52686).applyQuaternion(e.quaternion).add(e.position), new Un(-.720832,.15101166486740114,-1.52686).applyQuaternion(e.quaternion).add(e.position)]
@@ -38820,7 +39704,12 @@
                     up: t,
                     right: n,
                     down: i,
-                    left: r
+                    left: r,
+                    lamanteDrift: {
+                        driftMode: "true" === localStorage.getItem("lamante_drift_mode"),
+                        carTorque: parseFloat(localStorage.getItem("lamante_car_torque") || "2.5"),
+                        reverseDrift: "true" === localStorage.getItem("lamante_reverse_drift")
+                    }
                 })
             }
             pauseCar(e, t) {
